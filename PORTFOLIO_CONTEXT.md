@@ -150,3 +150,14 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - Default state shows four featured case studies and six additional projects; the count labels those separately. Empty archive state explains when matching results are entirely in the featured section.
 - HTML integrity: one footer, one Back to Top button, one `</body>`, one `</html>`, seven balanced section elements, and no duplicate IDs.
 - Browser automation remained unavailable due to the connected browser service's negative wallet balance. JavaScript and data syntax, stylesheet delimiter balance, structural HTML counts, responsive breakpoint rules, and project/filter data consistency passed static checks. Do not claim browser-level/mobile visual QA passed.
+
+## Screenshot-matched portfolio redesign (working branch: ios-editorial-portfolio)
+
+- Visual reference: the four user-provided screenshots (hero, selected work, full project index and credentials).
+- Design system: iOS-inspired floating translucent navigation, soft grey canvas with a faint square grid, high-radius white glass cards, restrained soft shadows, rounded chips and comfortable editorial spacing. Accent colour remains muted indigo; project and status colours are restrained.
+- Hero uses a two-panel profile layout with name/role/resume CTA and the existing 10-project / 4-selected / 23-badge / 2-study-track facts.
+- Selected work uses four asymmetric case-study cards based on existing descriptions, roles and stacks; the prior CSS-drawn fake application previews are no longer rendered.
+- The full index uses horizontal project rows, searchable text, category filters and a status dropdown. Featured projects remain in the featured grid and are not duplicated in the archive; active filters also update featured work.
+- Credentials use categories (certifications, badges, simulations) based on the recorded credential types and a Microsoft Learn 23-badge summary panel. Links point to the public profile record and are labelled as profile links rather than falsely implying per-award verification.
+- Responsive breakpoints: floating desktop nav; collapsible tablet/mobile nav; hero stacks to one column; project archive rows become stacked; featured project cards move to one column; credentials grid becomes one column on narrow screens.
+- Existing project, learning-track, timeline and credential data preserved; no invented award names or verification URLs added.
