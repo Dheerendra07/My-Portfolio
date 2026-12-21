@@ -37,21 +37,26 @@
 
   function renderFeatured() {
     if (!featuredRoot) return;
-    featuredRoot.innerHTML = data.featured.map((id, index) => {
-      const project = projectMap.get(id);
-      if (!project) return "";
+    const matches = data.featured
+      .map((id) => projectMap.get(id))
+      .filter((project) => project && matchesProject(project));
+    featuredRoot.hidden = matches.length === 0;
+    featuredRoot.innerHTML = matches.map((project, index) => {
       const number = String(index + 1).padStart(2, "0");
-      const featureClass = "showcase-project " + (index === 0 ? "showcase-project--lead " : "showcase-project--tile ") + "showcase-project--" + escapeHTML(project.id);
+      const featureClass = "showcase-project " +
+        (index === 0 ? "showcase-project--lead " : "showcase-project--tile ") +
+        "showcase-project--" + escapeHTML(project.id);
       return '<article class="' + featureClass + '" data-reveal>' + renderProjectArt(project) +
         '<div class="showcase-info"><div class="showcase-meta mono"><span>SELECTED PROJECT / ' + number + '</span><span>' + escapeHTML(project.year) + '</span></div>' +
         '<h3>' + escapeHTML(project.title) + '</h3><p class="showcase-kind">' + escapeHTML(project.kind) + '</p>' +
         '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p>' +
         '<div class="showcase-role"><span class="mono">CONTRIBUTION</span><span>' + escapeHTML(project.role) + '</span></div>' +
-        '<div class="feature-stack">' + project.stack.slice(0,5).map(item => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
-        '<div class="showcase-actions">' + linkMarkup(project.demo,project.demo ? "Open project" : "", "feature-link") +
-        (project.repo ? linkMarkup(project.repo,"Source repository","feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
+        '<div class="feature-stack">' + project.stack.slice(0, 5).map((item) => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
+        '<div class="showcase-actions">' + linkMarkup(project.demo, project.demo ? "Open project" : "", "feature-link") +
+        (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
         '<span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(project.status) + '</span></div></div></article>';
     }).join("");
+    observeReveals(featuredRoot);
   }
 
 function matchesProject(project) {
@@ -62,18 +67,29 @@ function matchesProject(project) {
 
   function renderProjects() {
     if (!projectRoot) return;
-    const browsingDefaultArchive = activeFilter === "all" && !searchTerm;
     const featuredIds = new Set(data.featured);
-    const source = browsingDefaultArchive ? data.projects.filter((project) => !featuredIds.has(project.id)) : data.projects;
-    const items = source.filter(matchesProject);
-    $("#project-count").textContent = browsingDefaultArchive
-      ? String(items.length).padStart(2, "0") + " MORE PROJECTS · " + String(data.featured.length).padStart(2, "0") + " FEATURED ABOVE"
-      : String(items.length).padStart(2, "0") + " MATCHING PROJECTS";
-    if (!items.length) {
-      projectRoot.innerHTML = '<p class="empty-state">No entries match this search. Try another term or filter.</p>';
+    const featuredMatches = data.featured
+      .map((id) => projectMap.get(id))
+      .filter((project) => project && matchesProject(project));
+    const archiveItems = data.projects.filter(
+      (project) => !featuredIds.has(project.id) && matchesProject(project)
+    );
+    const isDefaultArchive = activeFilter === "all" && !searchTerm;
+    const totalMatches = featuredMatches.length + archiveItems.length;
+
+    $("#project-count").textContent = isDefaultArchive
+      ? String(archiveItems.length).padStart(2, "0") + " MORE PROJECTS · " +
+        String(featuredMatches.length).padStart(2, "0") + " FEATURED ABOVE"
+      : String(totalMatches).padStart(2, "0") + " MATCHING PROJECTS";
+
+    if (!archiveItems.length) {
+      projectRoot.innerHTML = totalMatches
+        ? '<p class="archive-empty-note">All matching projects are displayed in the featured section above.</p>'
+        : '<p class="empty-state">No projects match this view. Try another search or filter.</p>';
       return;
     }
-    projectRoot.innerHTML = items.map((project, index) => {
+
+    projectRoot.innerHTML = archiveItems.map((project) => {
       const number = String(data.projects.indexOf(project) + 1).padStart(2, "0");
       return '<article class="project-entry" data-project="' + escapeHTML(project.id) + '">' +
         '<span class="entry-number mono">' + number + '</span>' +
@@ -101,11 +117,13 @@ function matchesProject(project) {
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
     });
+    renderFeatured();
     renderProjects();
   });
 
   projectSearch?.addEventListener("input", () => {
     searchTerm = projectSearch.value.trim().toLowerCase();
+    renderFeatured();
     renderProjects();
   });
 
