@@ -71,19 +71,29 @@
     </section>
 
     <section class="work-section section-shell" id="work" aria-labelledby="work-title">
-      <div class="section-heading" data-reveal>
-        <div><p class="eyebrow">01 // SELECTED WORK</p><h2 id="work-title">Things I’ve<br><em>worked on.</em></h2></div>
-        <p class="section-note">Selected products and experiments, presented with the problem, contribution, stack and current status—not just a list of links.</p>
+      <div class="section-heading work-heading" data-reveal>
+        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Things I’ve<br><em>worked on.</em></h2>
+          <p class="section-note">A selection of products, research tools and useful experiments.</p></div>
+        <div class="work-heading-side">
+          <div class="work-filters" id="work-filters" role="group" aria-label="Filter selected work">
+            <button class="work-filter is-active" type="button" data-work-filter="all" aria-pressed="true">All</button>
+            <button class="work-filter" type="button" data-work-filter="developer-tools" aria-pressed="false">Developer Tools</button>
+            <button class="work-filter" type="button" data-work-filter="research" aria-pressed="false">Research</button>
+            <button class="work-filter" type="button" data-work-filter="academic" aria-pressed="false">Academic</button>
+            <button class="work-filter" type="button" data-work-filter="private-apps" aria-pressed="false">Private Apps</button>
+          </div>
+        </div>
       </div>
       <div id="featured-work" class="featured-work" aria-live="polite"></div>
 
       <div class="archive-heading" data-reveal>
-        <div><p class="eyebrow">02 // THE FULL INDEX</p><h3>Other work & experiments</h3></div>
-        <span class="mono archive-count" id="project-count">— PROJECTS</span>
+        <div><p class="eyebrow">02 / THE FULL INDEX</p><h3>Other work &amp; experiments</h3>
+          <p class="archive-summary" id="project-count">06 more projects · 04 featured above · Tracked and updated across 2026</p></div>
+        <span class="index-total-pill"><i></i> 10 total projects indexed</span>
       </div>
       <div class="project-controls" data-reveal>
         <div class="filter-list" id="project-filters" role="group" aria-label="Filter projects">
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All (10)</button>
           <button class="filter-button" type="button" data-filter="product" aria-pressed="false">Products</button>
           <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web & UI</button>
           <button class="filter-button" type="button" data-filter="prototype" aria-pressed="false">Prototypes</button>
@@ -125,14 +135,16 @@
 
     <section class="credentials-section section-shell" id="credentials" aria-labelledby="credentials-title">
       <div class="section-heading credentials-heading" data-reveal>
-        <div><p class="eyebrow">05 // CREDENTIALS &amp; PROOF</p><h2 id="credentials-title">Learning, backed<br><em>by proof.</em></h2></div>
-        <p class="section-note">Certifications, learning badges and participation milestones. Individual verification links are used where a public credential page is available.</p>
-      </div>
-      <div class="credentials-filters" id="credential-filters" role="group" aria-label="Filter credentials">
-        <button class="credential-filter is-active" type="button" data-credential-filter="all" aria-pressed="true">All Credentials</button>
-        <button class="credential-filter" type="button" data-credential-filter="certification" aria-pressed="false">Certifications</button>
-        <button class="credential-filter" type="button" data-credential-filter="badge" aria-pressed="false">Badges</button>
-        <button class="credential-filter" type="button" data-credential-filter="simulation" aria-pressed="false">Simulations</button>
+        <div><p class="eyebrow">05 / CREDENTIALS &amp; PROOF</p><h2 id="credentials-title">Learning, backed by<br><em>verified proof.</em></h2></div>
+        <div class="credential-heading-side">
+          <p class="section-note">Certifications, learning badges and professional simulation milestones.</p>
+          <div class="credentials-filters" id="credential-filters" role="group" aria-label="Filter credentials">
+            <button class="credential-filter is-active" type="button" data-credential-filter="all" aria-pressed="true">All Credentials</button>
+            <button class="credential-filter" type="button" data-credential-filter="certification" aria-pressed="false">Certifications</button>
+            <button class="credential-filter" type="button" data-credential-filter="badge" aria-pressed="false">Badges</button>
+            <button class="credential-filter" type="button" data-credential-filter="simulation" aria-pressed="false">Simulations</button>
+          </div>
+        </div>
       </div>
       <div class="credential-layout">
         <div class="credential-feature" data-reveal>
@@ -142,7 +154,11 @@
           </div>
           <strong class="credential-number">23</strong>
           <span class="credential-count-label">Badges recorded on the learning profile</span>
-          <p>Continuous learning across cloud fundamentals, developer tools, data and system administration. Individual award names are still being reconciled.</p>
+          <p>Continuous learning across cloud foundations, databases, developer tools, version control, API testing and systems administration.</p>
+          <div class="microsoft-topic-grid" aria-label="Learning areas">
+            <span><b>⌘</b> Cloud foundations</span><span><b>▤</b> SQL &amp; data</span><span><b>◇</b> DevOps foundations</span>
+            <span><b>⌥</b> Git &amp; version control</span><span><b>↗</b> API testing</span><span><b>◈</b> Developer tools</span>
+          </div>
           <div class="microsoft-card-meta"><span>MICROSOFT LEARN</span><span>23 TOTAL BADGES</span></div>
           <a href="https://www.credly.com/users/dheerendra-singh.e4830387" target="_blank" rel="noopener noreferrer" class="text-link">Open credential profile <span aria-hidden="true">↗</span></a>
         </div>
