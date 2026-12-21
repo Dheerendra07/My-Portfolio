@@ -1703,3 +1703,29 @@ button { -webkit-tap-highlight-color:transparent; }
 .featured-work.is-filtered .showcase-project { grid-column:1 / -1; }
 .work-filters { scrollbar-width:none; }
 .work-filters::-webkit-scrollbar { display:none; }
+
+
+@media (min-width:1121px) {
+  .work-heading {
+    grid-template-columns:minmax(0,1.25fr) minmax(420px,1fr);
+    gap:42px;
+  }
+  .work-heading h2 {
+    font-size:clamp(38px,3.1vw,45px);
+    white-space:nowrap;
+  }
+  .credentials-heading {
+    grid-template-columns:minmax(0,1.2fr) minmax(460px,1fr);
+    gap:36px;
+  }
+  .credentials-heading h2 {
+    font-size:clamp(36px,2.8vw,42px);
+    white-space:nowrap;
+  }
+  .project-entry {
+    grid-template-columns:34px minmax(0,1.9fr) minmax(110px,.45fr) minmax(145px,.7fr) minmax(175px,auto);
+  }
+  .credential-source-note { display:none; }
+  .credential-note { margin-top:13px; font-size:8px; }
+  .microsoft-topic-grid { margin-top:9px; }
+}
