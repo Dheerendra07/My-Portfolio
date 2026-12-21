@@ -1,0 +1,94 @@
+# Portfolio rebuild — persistent project context
+
+Last updated: 2026-12-21
+Canonical repo for portfolio rebuild: https://github.com/Dheerendra07/My-Portfolio
+Owner: Dheerendra Singh (`Dheerendra07`)
+Default branch: `main`
+
+## Start here in a future session
+
+Read this file before making any portfolio change. The portfolio is a living professional record, not only a landing page. Keep this document current whenever verified project/deployment/credential/timeline facts change.
+
+## Repository decision
+
+- `My-Portfolio` is the selected working repository. It is the newer structured static portfolio (HTML, CSS, JS and existing resume asset).
+- `Portfolio` is the older one-file portfolio. Preserve it as a legacy/archive repo; do not edit it during this rebuild.
+- Keep the existing `assets/Dheerendra_s_resume.pdf` untouched unless a new resume is explicitly supplied.
+- A previous `CNAME` value (`dheerendrasingh.com`) was deleted in September 2026. Do not restore or use it: the domain was not confirmed as the developer portfolio domain.
+- No portfolio service was found in the connected primary Render workspace. The actual live hosting target for this portfolio remains unconfirmed. Do not claim it is deployed until the correct host/repository mapping is identified.
+
+## Design and experience decisions
+
+- Direction: quiet, dark editorial interface; strong typographic hierarchy; restrained indigo accent (`#8c83ff` / `#aaa4ff`); generous whitespace; subtle surface depth.
+- Motion: short, purposeful hover/reveal transitions only. No hidden cursor, matrix background, forced scrolling, exaggerated parallax or decorative effects that distract.
+- Accessibility: keyboard focus, semantic headings, skip link, mobile navigation, reduced-motion support.
+- Project presentation: curated selected work first; all other tracked projects in a searchable/filterable editorial index (not a wall of identical cards).
+- Contact: direct mailto and social links. No fake submission form or claim of backend message delivery.
+- Skills: do not claim React/Next.js as personal skills based only on their use in individual projects. Avoid overstating AWS, infrastructure or system-design expertise.
+
+## Project inventory and known public endpoints
+
+| Project | Status / exact note | Demo | Source |
+|---|---|---|---|
+| Project Autopsy | Deployed; owner-reported URL. Its private repo was not visible in primary Render services during this audit. | https://project-autopsy.onrender.com | private: https://github.com/Dheerendra07/Project-Autopsy |
+| LABTRACE | Research preview; Render deployment is recorded live, but Moss credential validation/smoke evidence remains pending. Not production-ready. | https://labtrace-preview.onrender.com | https://github.com/Dheerendra07/LABTRACE |
+| Family Archive | Render deployment is live, but previous user report mentioned an Internal Server Error. Recheck actual runtime before calling healthy. | https://family-archive-foundation.onrender.com | private: https://github.com/Dheerendra07/family-archive-foundation |
+| AKTU Syllabus Portal | Render deployment recorded live. | https://aktu-syllabus-portal.onrender.com | https://github.com/Dheerendra07/AKTU-Syllabus-Portal |
+| Smart Study Path | Active development; canonical successor to Smart Quiz AI. | none confirmed | private: https://github.com/Dheerendra07/Smart-study-path |
+| Smart Quiz AI | Legacy app, Render deployment recorded live. Smart Study Path is the source of truth for successor product work. | https://smart-quiz-ai-t4r7.onrender.com | private: https://github.com/Dheerendra07/Smart-Quiz---AI |
+| TEDxIIMT Prototype | Render deployment recorded live. | https://tedxiimt-prototype-zeis.onrender.com | https://github.com/Dheerendra07/TedXiimt.prototype |
+| Drip or Drop | Web export/preview of a mobile-first app; Render deployment recorded live. | https://drip-or-drop.onrender.com | https://github.com/Dheerendra07/drip-or-drop |
+| Pizza House | Launch preparation only; Razorpay remains Test Mode. Not certified for real customer payments/operation. | https://pizza-house-web-n75h.onrender.com | https://github.com/Dheerendra07/OIBSIP-WebDev-L3-Pizza-Delivery-Full-Stack-Application |
+| CampusSlot | Repository prototype; no deployed service confirmed in connected Render workspace. | none confirmed | https://github.com/Dheerendra07/CampusSlot |
+
+Deployment facts were read from the user's connected Render workspace on 2026-12-21. A Render deploy state of `live` proves deployment state, not full application health or production readiness.
+
+## Certificates and recognition currently known
+
+- 23 Microsoft Learn badges (individual badge titles and award URLs still need reconciliation).
+- Gemini Certified Student — 18 Aug 2026; recorded as valid through 2029.
+- HP LIFE AI — 19 Aug 2026.
+- HP LIFE Agile Project Management — 19 Aug 2026.
+- HP LIFE Ambassador — 19 Aug 2026.
+- Google Cloud BigQuery ML Skill Badge — date not recorded.
+- Deloitte Technology Job Simulation — date not recorded.
+- Forage Product Management Job Simulation — date not recorded.
+- Public credential profile used by the previous portfolio: https://www.credly.com/users/dheerendra-singh.e4830387
+- Individual award URLs are not available in the repository; don't invent them.
+
+## Learning / activity archive evidence (2026)
+
+- Jan–May: no reliable dated source reconstructed in the present audit. Keep marked as unknown until the user supplies records.
+- June: `Portfolio` commit on 25 Jun 2026. First public one-file portfolio.
+- July: 9 commits in `javascript-array-methods`; 17 commits in `Smart-Quiz---AI`. Array methods, Smart Quiz AI features and AI PDF Teacher flow.
+- August: developer-learning-notes (JSON/XML and related structured-data notes), RAG-Learning-from-scratch, DBMS-Practice-Concept, and 47 Smart-Quiz---AI commits. Gemini Certified Student (18 Aug) and three HP LIFE records (19 Aug).
+- September: My-Portfolio created on 9 Sep; Java practice includes sorting/search practice. CNAME added then deleted; don't reintroduce without verification.
+- October: Smart-study-path and CampusSlot activity. Smart-study-path README defines it as the canonical new student-platform repository.
+- November: TEDxIIMT frontend/reel/mobile refinement in Git history. IIT Bombay Techfest ZeroCode zonal qualification through IIT Patna (18 Oct 2026) and NO MANUAL CODE event leadership (2 Nov 2026) are user-provided event records; retain provenance.
+- December: Project Autopsy, Family Archive, LABTRACE and AKTU Syllabus Portal active development. GitHub commit dates document changes, not the first day a topic was learned.
+
+## Evidence rules
+
+1. Never infer a learning start date from a commit date. Say "repository activity recorded in this month".
+2. Original course/video/source URLs are currently missing for several topics. Display "original learning source not recorded" until supplied.
+3. Do not call a project production-ready just because Render says its last deploy is live.
+4. Keep "live", "preview", "legacy", "in development", "prototype" and "runtime needs recheck" distinct.
+5. Preserve privacy labels for private source repositories; do not expose private source code as publicly accessible.
+6. Keep the full archive complete as new work arrives; use curated selections only for the home section.
+
+## Immediate follow-up checklist
+
+- [ ] Confirm the real portfolio hosting provider and deployed URL (no matching portfolio service was found in Render; old CNAME is unsafe to reuse).
+- [ ] Verify individual certificate/credential URLs and Microsoft badge titles.
+- [ ] Add original learning sources (courses, documentation, videos) month by month where the user can confirm them.
+- [ ] Recheck Family Archive runtime and LABTRACE Moss validation before changing their status labels.
+- [ ] Add new projects and dated activity to `portfolio-data.js` and this file together.
+- [ ] Review mobile / tablet / desktop after the correct portfolio URL is confirmed.
+
+## Files
+
+- `index.html`: page structure and metadata.
+- `style.css`: design tokens, responsive layout, motion and accessibility.
+- `portfolio-data.js`: curated project, timeline, credential and skill records.
+- `index.js`: rendering, filtering, disclosure interactions, menu and reveal behaviour.
+- `assets/Dheerendra_s_resume.pdf`: existing résumé file.
