@@ -161,3 +161,14 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - Credentials use categories (certifications, badges, simulations) based on the recorded credential types and a Microsoft Learn 23-badge summary panel. Links point to the public profile record and are labelled as profile links rather than falsely implying per-award verification.
 - Responsive breakpoints: floating desktop nav; collapsible tablet/mobile nav; hero stacks to one column; project archive rows become stacked; featured project cards move to one column; credentials grid becomes one column on narrow screens.
 - Existing project, learning-track, timeline and credential data preserved; no invented award names or verification URLs added.
+
+## Desktop reference implementation (2026-12-21)
+
+- User confirmed the supplied screenshots are the exact desktop design target; current scope is desktop only.
+- Top navigation: floating translucent rounded glass bar with left personal identity/status, centered Overview/Work/Journey/Study/Credentials/Contact pill navigation, résumé and social controls at right.
+- Hero: approximately 60/40 split glass panels; left name, role, short bio and CTAs; right education (B.Tech CSE · IIMT Engineering College, Meerut · 2023–2027), identity chip and four portfolio statistics.
+- Selected work: independent filters All / Developer Tools / Research / Academic / Private Apps; four cards keep asymmetric desktop spans (7/5 then 5/7). Cards use verified descriptions, statuses, contribution and stack data instead of invented UI screenshots.
+- Full index: All (10), Products, Web & UI, Prototypes and Research segmented controls; search and status select; six non-featured records are horizontal single-row cards. A small right-side chip states 10 total projects indexed.
+- Credentials: left Microsoft Learn summary and learning-area grid; right seven credential cards (first four in 2 columns, last three in 3 columns), with All Credentials / Certifications / Badges / Simulations filters. Credential links open the public profile and are labelled Profile because per-award URLs are not recorded.
+- Desktop breakpoint target begins at 1121px; user asked to defer mobile-specific visual work. Existing smaller-screen fallback remains but was not the target of this pass.
+- Desktop QA is static: JS/data execution simulation, all filter handlers, data counts, HTML section/ID/anchor integrity and CSS delimiter balance passed. Actual browser screenshot QA is still unverified.
