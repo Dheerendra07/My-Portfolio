@@ -24,29 +24,42 @@
   let activeFilter = "all";
   let searchTerm = "";
 
-  function renderFeatured() {
-    if (!featuredRoot) return;
-    featuredRoot.innerHTML = data.featured.map((id, index) => {
-      const project = projectMap.get(id);
-      if (!project) return "";
-      const number = String(index + 1).padStart(2, "0");
-      return '<article class="feature-row" data-reveal>' +
-        '<div class="feature-number mono">' + number + '<span> / 04</span></div>' +
-        '<div class="feature-main">' +
-          '<div class="feature-meta mono"><span>' + escapeHTML(project.kind) + '</span><span>' + escapeHTML(project.year) + '</span></div>' +
-          '<h3>' + escapeHTML(project.title) + '</h3>' +
-          '<p>' + escapeHTML(project.summary) + '</p>' +
-          '<div class="feature-stack">' + project.stack.slice(0, 5).map((item) => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
-          '<div class="feature-actions">' + linkMarkup(project.demo, project.demo ? "Open project" : "", "feature-link") +
-            (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
-          '</div>' +
-        '</div>' +
-        '<div class="feature-side"><span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(project.status) + '</span><span class="feature-arrow" aria-hidden="true">↗</span></div>' +
-      '</article>';
-    }).join("");
+    function renderProjectArt(project) {
+    const art = {
+      "project-autopsy": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>PROJECT AUTOPSY / WORKSPACE</span><b>INTERFACE STUDY</b></div><div class="art-app-layout"><aside class="art-app-rail"><span>WORKSPACE</span><strong>Overview</strong><span>Repository</span><span>Architecture</span><span>Dependencies</span><span>History</span></aside><div class="art-app-main"><div class="art-app-heading"><div><small>REPOSITORY ANALYSIS</small><strong>System overview</strong></div><span class="art-small-pill">LOCAL VIEW</span></div><div class="art-map"><div class="art-map-node art-node-main">Application</div><div class="art-map-branches"><span></span><span></span><span></span></div><div class="art-map-nodes"><div class="art-map-node">API layer</div><div class="art-map-node">Data layer</div><div class="art-map-node">Services</div></div></div><div class="art-code-lines"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>',
+      "labtrace": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>LABTRACE / RESEARCH DESK</span><b>INTERFACE STUDY</b></div><div class="art-research-layout"><aside><small>LIBRARY</small><span>Research inbox</span><span>Saved papers</span><span>Experiments</span><span>Lab notes</span></aside><div class="art-paper"><small>RESEARCH NOTE / SOURCE VIEW</small><h4>Understanding the evidence</h4><p>Paper summary and linked findings</p><div class="art-paper-rule"></div><i></i><i></i><i></i><div class="art-citation"><span>01</span><div><b>Source reference</b><small>Page-level citation · version tracked</small></div></div><div class="art-citation"><span>02</span><div><b>Supporting passage</b><small>Evidence linked to the answer</small></div></div></div><div class="art-source-panel"><small>SOURCES</small><b>Linked records</b><span></span><span></span><span></span></div></div></div>',
+      "family-archive": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>FAMILY ARCHIVE / PRIVATE SPACE</span><b>INTERFACE STUDY</b></div><div class="art-family-layout"><div class="art-family-heading"><small>YOUR FAMILY SPACE</small><strong>Memories, kept together.</strong><span>Albums · Stories · People</span></div><div class="art-album-grid"><div class="art-album art-album-one"><span></span><b>Family moments</b><small>Shared album</small></div><div class="art-album art-album-two"><span></span><b>Celebrations</b><small>Photo collection</small></div><div class="art-album art-album-three"><span></span><b>Everyday stories</b><small>Family memories</small></div></div></div></div>',
+      "aktu-portal": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>AKTU / STUDY PORTAL</span><b>INTERFACE STUDY</b></div><div class="art-aktu-layout"><div class="art-aktu-top"><small>STUDENT RESOURCE INDEX</small><strong>Find your next subject.</strong><span>Course material / syllabus / previous papers</span></div><div class="art-aktu-search">⌕ <span>Search course, subject or semester</span></div><div class="art-aktu-row"><span>SEM 07</span><b>Software Engineering</b><small>SYLLABUS ↗</small></div><div class="art-aktu-row"><span>SEM 07</span><b>Cloud Computing</b><small>NOTES ↗</small></div><div class="art-aktu-row"><span>SEM 07</span><b>Project Work</b><small>RESOURCES ↗</small></div></div></div>'
+    };
+    return '<div class="showcase-visual" aria-label="Illustrative project interface preview"><div class="showcase-visual-note mono">PROJECT SNAPSHOT / ILLUSTRATIVE UI</div>' +
+      (art[project.id] || '<div class="art-fallback"><span>DS / WORK</span><strong>' + escapeHTML(project.title) + '</strong><small>PROJECT SNAPSHOT</small></div>') + '</div>';
   }
 
-  function matchesProject(project) {
+  function renderFeatured() {
+    if (!featuredRoot) return;
+    const matches = data.featured
+      .map((id) => projectMap.get(id))
+      .filter((project) => project && matchesProject(project));
+    featuredRoot.hidden = matches.length === 0;
+    featuredRoot.innerHTML = matches.map((project, index) => {
+      const number = String(index + 1).padStart(2, "0");
+      const featureClass = "showcase-project " +
+        (index === 0 ? "showcase-project--lead " : "showcase-project--tile ") +
+        "showcase-project--" + escapeHTML(project.id);
+      return '<article class="' + featureClass + '" data-reveal>' + renderProjectArt(project) +
+        '<div class="showcase-info"><div class="showcase-meta mono"><span>SELECTED PROJECT / ' + number + '</span><span>' + escapeHTML(project.year) + '</span></div>' +
+        '<h3>' + escapeHTML(project.title) + '</h3><p class="showcase-kind">' + escapeHTML(project.kind) + '</p>' +
+        '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p>' +
+        '<div class="showcase-role"><span class="mono">CONTRIBUTION</span><span>' + escapeHTML(project.role) + '</span></div>' +
+        '<div class="feature-stack">' + project.stack.slice(0, 5).map((item) => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
+        '<div class="showcase-actions">' + linkMarkup(project.demo, project.demo ? "Open project" : "", "feature-link") +
+        (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
+        '<span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(project.status) + '</span></div></div></article>';
+    }).join("");
+    observeReveals(featuredRoot);
+  }
+
+function matchesProject(project) {
     const categoryMatch = activeFilter === "all" || project.category === activeFilter;
     const haystack = [project.title, project.kind, project.summary, project.stack.join(" "), project.status].join(" ").toLowerCase();
     return categoryMatch && haystack.includes(searchTerm);
@@ -54,14 +67,29 @@
 
   function renderProjects() {
     if (!projectRoot) return;
-    const items = data.projects.filter((project) => !data.featured.includes(project.id) && matchesProject(project));
-    const total = data.projects.length;
-    $("#project-count").textContent = String(total).padStart(2, "0") + " PROJECTS TRACKED";
-    if (!items.length) {
-      projectRoot.innerHTML = '<p class="empty-state">No entries match this search. Try another term or filter.</p>';
+    const featuredIds = new Set(data.featured);
+    const featuredMatches = data.featured
+      .map((id) => projectMap.get(id))
+      .filter((project) => project && matchesProject(project));
+    const archiveItems = data.projects.filter(
+      (project) => !featuredIds.has(project.id) && matchesProject(project)
+    );
+    const isDefaultArchive = activeFilter === "all" && !searchTerm;
+    const totalMatches = featuredMatches.length + archiveItems.length;
+
+    $("#project-count").textContent = isDefaultArchive
+      ? String(archiveItems.length).padStart(2, "0") + " MORE PROJECTS · " +
+        String(featuredMatches.length).padStart(2, "0") + " FEATURED ABOVE"
+      : String(totalMatches).padStart(2, "0") + " MATCHING PROJECTS";
+
+    if (!archiveItems.length) {
+      projectRoot.innerHTML = totalMatches
+        ? '<p class="archive-empty-note">All matching projects are displayed in the featured section above.</p>'
+        : '<p class="empty-state">No projects match this view. Try another search or filter.</p>';
       return;
     }
-    projectRoot.innerHTML = items.map((project, index) => {
+
+    projectRoot.innerHTML = archiveItems.map((project) => {
       const number = String(data.projects.indexOf(project) + 1).padStart(2, "0");
       return '<article class="project-entry" data-project="' + escapeHTML(project.id) + '">' +
         '<span class="entry-number mono">' + number + '</span>' +
@@ -89,11 +117,13 @@
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
     });
+    renderFeatured();
     renderProjects();
   });
 
   projectSearch?.addEventListener("input", () => {
     searchTerm = projectSearch.value.trim().toLowerCase();
+    renderFeatured();
     renderProjects();
   });
 
@@ -135,27 +165,33 @@
     }).join("");
   }
 
-  function renderTimeline() {
+    function renderTimeline() {
     const root = $("#learning-timeline");
     if (!root) return;
-    root.innerHTML = data.learningTimeline.map((entry, index) => {
-      const label = entry.state === "gap" ? "ARCHIVE GAP" : entry.state === "event" ? "PROJECT + EVENT RECORD" : "PROJECT / LEARNING RECORD";
-      const links = (entry.links || []).map((item) => linkMarkup(item.url, item.label, "timeline-link")).join("");
-      return '<article class="timeline-entry timeline-' + escapeHTML(entry.state) + '" data-reveal>' +
-        '<div class="timeline-date"><span class="timeline-month">' + escapeHTML(entry.month.slice(0, 3)) + '</span><span class="timeline-year mono">' + escapeHTML(entry.year) + '</span></div>' +
-        '<div class="timeline-marker" aria-hidden="true"></div>' +
-        '<div class="timeline-content">' +
-          '<div class="timeline-label mono"><span class="timeline-label-dot"></span>' + label + '</div>' +
-          '<p class="timeline-summary">' + escapeHTML(entry.summary) + '</p>' +
-          (entry.used ? '<p class="timeline-used"><b>Applied in</b> ' + escapeHTML(entry.used) + '</p>' : '') +
-          '<p class="timeline-source"><b>Record</b> ' + escapeHTML(entry.source) + '</p>' +
-          (links ? '<div class="timeline-links">' + links + '</div>' : '') +
-        '</div>' +
-      '</article>';
-    }).join("");
+    const records = new Map(data.learningTimeline.map(entry => [entry.month,entry]));
+    const groups = [
+      { period:"JUN 2026", title:"Frontend foundations", months:["June"] },
+      { period:"JUL — AUG 2026", title:"JavaScript, databases & AI workflows", months:["July","August"] },
+      { period:"SEP — OCT 2026", title:"Learning products & application architecture", months:["September","October"] },
+      { period:"NOV — DEC 2026", title:"Events, research & deeper engineering", months:["November","December"] }
+    ];
+    const archiveGap = records.get("Jan–May");
+    root.innerHTML = (archiveGap ? '<div class="journey-archive-note"><span class="mono">JAN — MAY 2026</span><p>Earlier activity is not included until dated records can be verified.</p></div>' : '') +
+      '<div class="journey-groups">' + groups.map((group,index) => {
+        const monthContent = group.months.map(month => records.get(month)).filter(Boolean).map(entry => {
+          const links = (entry.links || []).map(item => linkMarkup(item.url,item.label,"timeline-link")).join("");
+          return '<div class="journey-month-record"><div class="journey-month-label"><span class="mono">' + escapeHTML(entry.month.toUpperCase()) + ' ’' + escapeHTML(entry.year.slice(-2)) + '</span><i></i></div>' +
+            '<p class="timeline-summary">' + escapeHTML(entry.summary) + '</p>' +
+            (entry.used ? '<p class="timeline-used"><b>APPLIED</b> ' + escapeHTML(entry.used) + '</p>' : '') +
+            '<details class="journey-source-details"><summary>Sources &amp; evidence</summary><p>' + escapeHTML(entry.source) + '</p>' + (links ? '<div class="timeline-links">' + links + '</div>' : '') + '</details></div>';
+        }).join("");
+        return '<article class="journey-group" data-reveal><div class="journey-group-index"><span class="mono">' + String(index+1).padStart(2,"0") + '</span><i></i></div>' +
+          '<div class="journey-group-content"><div class="journey-group-heading"><span class="mono">' + escapeHTML(group.period) + '</span><h3>' + escapeHTML(group.title) + '</h3></div>' +
+          '<div class="journey-month-records">' + monthContent + '</div></div></article>';
+      }).join("") + '</div>';
   }
 
-  function renderCredentials() {
+function renderCredentials() {
     const root = $("#credential-list");
     if (!root) return;
     root.innerHTML = data.credentials.map((credential, index) =>

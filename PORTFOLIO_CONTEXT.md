@@ -18,9 +18,17 @@ Read this file before making any portfolio change. The portfolio is a living pro
 - GitHub repository metadata confirms GitHub Pages is enabled and the configured homepage is https://dheerendra07.github.io/My-Portfolio/ . The rebuilt page title/content shell and all three front-end assets were fetched successfully from this public URL after the rebuild commit.
 - No portfolio service was found in the connected primary Render workspace; GitHub Pages is the portfolio host. The older `Portfolio` repository also reports Pages enabled but has no homepage value, so it remains archived and unchanged.
 
+## Latest visual refinement (working branch: editorial-footer-refinement)
+
+- The prior version felt like a generic landing page because it used text-only project rows and an oversized anonymous hero headline. The current refinement makes the owner identity the hero and makes the selected work section a visual project-led case-study gallery.
+- Project preview panels are CSS-built illustrative interface studies, explicitly labelled as such; they are not claimed to be screenshots of deployed products.
+- Selected work: one dominant Project Autopsy feature plus three distinct visual project previews for LABTRACE, Family Archive and AKTU Syllabus Portal. Remaining projects stay in the searchable archive.
+- Learning chronology is grouped into four eras (June; July–August; September–October; November–December), with source/evidence collapsed by default; Jan–May stays one short archive note. Month-level records and links remain present in the data.
+
 ## Design and experience decisions
 
-- Direction: quiet, dark editorial interface; strong typographic hierarchy; restrained indigo accent (`#8c83ff` / `#aaa4ff`); generous whitespace; subtle surface depth.
+- Direction: monochrome minimalist editorial interface matching the supplied Hika Deme reference: white canvas, black and grey typography only, generous empty space, simple centered navigation, bold oversized left-aligned hero, black pill CTA, outlined secondary CTA, no coloured accents, gradients, neon or decorative cards. Distinct section layouts use only white, near-white, grey and black.
+- Closing experience: TEDxIIMT-inspired editorial CTA and full-width dark footer in monochrome only. Footer uses one brand column, three numbered navigation/work/connect columns, a restrained multi-line divider, and a compact legal/back-to-top strip. No TED red or unrelated event artwork is reused.
 - Motion: short, purposeful hover/reveal transitions only. No hidden cursor, matrix background, forced scrolling, exaggerated parallax or decorative effects that distract.
 - Accessibility: keyboard focus, semantic headings, skip link, mobile navigation, reduced-motion support.
 - Project presentation: curated selected work first; all other tracked projects in a searchable/filterable editorial index (not a wall of identical cards).
@@ -59,7 +67,7 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 
 ## Learning / activity archive evidence (2026)
 
-- Jan–May: no reliable dated source reconstructed in the present audit. Keep marked as unknown until the user supplies records.
+- Jan–May: no reliable dated source reconstructed in the present audit. In the public UI, group these five months into one compact archive-gap entry rather than repeating five long placeholders.
 - June: `Portfolio` commit on 25 Jun 2026. First public one-file portfolio.
 - July: 9 commits in `javascript-array-methods`; 17 commits in `Smart-Quiz---AI`. Array methods, Smart Quiz AI features and AI PDF Teacher flow.
 - August: developer-learning-notes (JSON/XML and related structured-data notes), RAG-Learning-from-scratch, DBMS-Practice-Concept, and 47 Smart-Quiz---AI commits. Gemini Certified Student (18 Aug) and three HP LIFE records (19 Aug).
@@ -91,6 +99,7 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - [ ] Recheck Family Archive runtime and LABTRACE Moss validation before changing their status labels.
 - [ ] Add new projects and dated activity to `portfolio-data.js` and this file together.
 - [ ] Review mobile / tablet / desktop after the correct portfolio URL is confirmed.
+- [ ] Review the light-mode redesign preview branch before merging to main and publishing.
 
 ## Files
 
@@ -116,3 +125,28 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
   - AWS Learning Folder: https://app.notion.com/p/42e4ae7bf75d81d68aecf3ecfddb614c
   - Enterprise Capstone: https://app.notion.com/p/42e4ae7bf75d81488336e5f8bc94ba0c
 - No Notion content was changed during this audit. Unrelated personal/admin notes were excluded.
+
+## Latest colour and layout repair (2026-12-21)
+
+- Added a restrained indigo brand accent with muted project-specific tints (Project Autopsy indigo, LABTRACE teal, Family Archive violet, AKTU Portal blue); the white/black editorial base and TEDx-inspired dark closing footer remain.
+- Featured project cards now use explicit project ID classes, equal-height flex content, wrap-safe actions, responsive aspect ratios and min-width:0 to prevent card overlap/clipping.
+- The archive is a responsive two-column card grid on desktop and one column on mobile. Titles, status text, details, badges and links can wrap; expanded detail content spans the full card width.
+- Search and category filters now search all 10 tracked projects, including the four spotlighted projects, so featured projects are no longer hidden when searching/filtering. Default archive still shows the six non-featured entries, labelled separately from the four featured above.
+- Added the Research filter for LABTRACE.
+- Study collections and credential feature blocks now have defined card containers and consistent spacing.
+- CSS reduced-motion block is explicitly closed; the stylesheet has responsive tablet/mobile overrides.
+
+- Final card repair pass: add a Research archive filter; search and category filters query all ten projects, including featured projects, while the default archive only shows the six non-featured entries. Default count explicitly reads “more projects” and “featured above” to avoid a misleading total.
+- Archive project cards use a responsive two-column desktop grid / single-column small-screen grid. All title/status/action/detail columns are min-width-safe and wrap; status stays visible on tablet.
+- Featured cards use a shared height/flex pattern and project-specific muted indigo, teal, violet and blue tints. Complex LABTRACE / Autopsy / AKTU mock UI columns are reduced safely inside smaller cards.
+- HTML footer duplication removed: exactly one back-to-top button and one closing body/html pair.
+- Preview QA limitation: current connected browser-run tool did not start because its metered wallet balance was below zero. Syntax/data and structural checks passed; desktop/mobile visual recheck still needed before release.
+
+## Final responsive release pass (2026-12-21)
+
+- Responsive card system: featured case studies use a 12-column grid at wide desktop (lead case study + three project tiles), two columns at tablet, and one column on small mobile. Archive cards use two columns on desktop and one on mobile.
+- All content/action areas use `min-width: 0`, flexible wrapping, overflow-safe text, non-fixed card heights where content varies, and explicit inner UI breakpoints. Project status labels remain visible at tablet sizes.
+- Filter/search now updates both the featured gallery and the archive from the full 10-project data set. Featured projects stay in the gallery when they match; they do not duplicate in the archive. Category filter includes Research for LABTRACE.
+- Default state shows four featured case studies and six additional projects; the count labels those separately. Empty archive state explains when matching results are entirely in the featured section.
+- HTML integrity: one footer, one Back to Top button, one `</body>`, one `</html>`, seven balanced section elements, and no duplicate IDs.
+- Browser automation remained unavailable due to the connected browser service's negative wallet balance. JavaScript and data syntax, stylesheet delimiter balance, structural HTML counts, responsive breakpoint rules, and project/filter data consistency passed static checks. Do not claim browser-level/mobile visual QA passed.
