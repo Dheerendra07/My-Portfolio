@@ -125,3 +125,13 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
   - AWS Learning Folder: https://app.notion.com/p/42e4ae7bf75d81d68aecf3ecfddb614c
   - Enterprise Capstone: https://app.notion.com/p/42e4ae7bf75d81488336e5f8bc94ba0c
 - No Notion content was changed during this audit. Unrelated personal/admin notes were excluded.
+
+## Latest colour and layout repair (2026-12-21)
+
+- Added a restrained indigo brand accent with muted project-specific tints (Project Autopsy indigo, LABTRACE teal, Family Archive violet, AKTU Portal blue); the white/black editorial base and TEDx-inspired dark closing footer remain.
+- Featured project cards now use explicit project ID classes, equal-height flex content, wrap-safe actions, responsive aspect ratios and min-width:0 to prevent card overlap/clipping.
+- The archive is a responsive two-column card grid on desktop and one column on mobile. Titles, status text, details, badges and links can wrap; expanded detail content spans the full card width.
+- Search and category filters now search all 10 tracked projects, including the four spotlighted projects, so featured projects are no longer hidden when searching/filtering. Default archive still shows the six non-featured entries, labelled separately from the four featured above.
+- Added the Research filter for LABTRACE.
+- Study collections and credential feature blocks now have defined card containers and consistent spacing.
+- CSS reduced-motion block is explicitly closed; the stylesheet has responsive tablet/mobile overrides.
