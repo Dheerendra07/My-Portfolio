@@ -141,3 +141,12 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - Featured cards use a shared height/flex pattern and project-specific muted indigo, teal, violet and blue tints. Complex LABTRACE / Autopsy / AKTU mock UI columns are reduced safely inside smaller cards.
 - HTML footer duplication removed: exactly one back-to-top button and one closing body/html pair.
 - Preview QA limitation: current connected browser-run tool did not start because its metered wallet balance was below zero. Syntax/data and structural checks passed; desktop/mobile visual recheck still needed before release.
+
+## Final responsive release pass (2026-12-21)
+
+- Responsive card system: featured case studies use a 12-column grid at wide desktop (lead case study + three project tiles), two columns at tablet, and one column on small mobile. Archive cards use two columns on desktop and one on mobile.
+- All content/action areas use `min-width: 0`, flexible wrapping, overflow-safe text, non-fixed card heights where content varies, and explicit inner UI breakpoints. Project status labels remain visible at tablet sizes.
+- Filter/search now updates both the featured gallery and the archive from the full 10-project data set. Featured projects stay in the gallery when they match; they do not duplicate in the archive. Category filter includes Research for LABTRACE.
+- Default state shows four featured case studies and six additional projects; the count labels those separately. Empty archive state explains when matching results are entirely in the featured section.
+- HTML integrity: one footer, one Back to Top button, one `</body>`, one `</html>`, seven balanced section elements, and no duplicate IDs.
+- Browser automation remained unavailable due to the connected browser service's negative wallet balance. JavaScript and data syntax, stylesheet delimiter balance, structural HTML counts, responsive breakpoint rules, and project/filter data consistency passed static checks. Do not claim browser-level/mobile visual QA passed.
