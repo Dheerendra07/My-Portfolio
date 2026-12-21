@@ -811,3 +811,6 @@ h1 em,h2 em { color:#858585; font-style:normal; font-weight:750; }
 .showcase-project--tile .art-map-node { padding:7px 3px; font-size:6px; }
 .showcase-project--tile .art-aktu-row { grid-template-columns:40px minmax(0,1fr) 48px; gap:5px; }
 .showcase-project--tile .art-aktu-row>b { min-width:0; overflow-wrap:anywhere; }
+
+.featured-work[hidden] { display:none !important; }
+.archive-empty-note { grid-column:1 / -1; margin:0; padding:16px 18px; border:1px dashed #d9dced; border-radius:8px; color:#66708a; background:#fafaff; font-size:11px; line-height:1.7; }
