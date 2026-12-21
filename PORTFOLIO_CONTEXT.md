@@ -135,3 +135,9 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - Added the Research filter for LABTRACE.
 - Study collections and credential feature blocks now have defined card containers and consistent spacing.
 - CSS reduced-motion block is explicitly closed; the stylesheet has responsive tablet/mobile overrides.
+
+- Final card repair pass: add a Research archive filter; search and category filters query all ten projects, including featured projects, while the default archive only shows the six non-featured entries. Default count explicitly reads “more projects” and “featured above” to avoid a misleading total.
+- Archive project cards use a responsive two-column desktop grid / single-column small-screen grid. All title/status/action/detail columns are min-width-safe and wrap; status stays visible on tablet.
+- Featured cards use a shared height/flex pattern and project-specific muted indigo, teal, violet and blue tints. Complex LABTRACE / Autopsy / AKTU mock UI columns are reduced safely inside smaller cards.
+- HTML footer duplication removed: exactly one back-to-top button and one closing body/html pair.
+- Preview QA limitation: current connected browser-run tool did not start because its metered wallet balance was below zero. Syntax/data and structural checks passed; desktop/mobile visual recheck still needed before release.
