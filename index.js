@@ -55,8 +55,9 @@
   function renderProjects() {
     if (!projectRoot) return;
     const items = data.projects.filter((project) => !data.featured.includes(project.id) && matchesProject(project));
-    const total = data.projects.length;
-    $("#project-count").textContent = String(total).padStart(2, "0") + " PROJECTS TRACKED";
+    const total = activeFilter === "all" && !searchTerm ? items.length + data.featured.length : items.length;
+    const countLabel = activeFilter === "all" && !searchTerm ? "PROJECTS IN ARCHIVE" : "MATCHING ENTRIES";
+    $("#project-count").textContent = String(total).padStart(2, "0") + " " + countLabel;
     if (!items.length) {
       projectRoot.innerHTML = '<p class="empty-state">No entries match this search. Try another term or filter.</p>';
       return;
@@ -142,7 +143,7 @@
       const label = entry.state === "gap" ? "ARCHIVE GAP" : entry.state === "event" ? "PROJECT + EVENT RECORD" : "PROJECT / LEARNING RECORD";
       const links = (entry.links || []).map((item) => linkMarkup(item.url, item.label, "timeline-link")).join("");
       return '<article class="timeline-entry timeline-' + escapeHTML(entry.state) + '" data-reveal>' +
-        '<div class="timeline-date"><span class="timeline-month">' + escapeHTML(entry.month.slice(0, 3)) + '</span><span class="timeline-year mono">' + escapeHTML(entry.year) + '</span></div>' +
+        '<div class="timeline-date"><span class="timeline-month">' + escapeHTML(entry.month) + '</span><span class="timeline-year mono">' + escapeHTML(entry.year) + '</span></div>' +
         '<div class="timeline-marker" aria-hidden="true"></div>' +
         '<div class="timeline-content">' +
           '<div class="timeline-label mono"><span class="timeline-label-dot"></span>' + label + '</div>' +
