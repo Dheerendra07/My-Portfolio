@@ -21,6 +21,7 @@ Read this file before making any portfolio change. The portfolio is a living pro
 ## Design and experience decisions
 
 - Direction: monochrome minimalist editorial interface matching the supplied Hika Deme reference: white canvas, black and grey typography only, generous empty space, simple centered navigation, bold oversized left-aligned hero, black pill CTA, outlined secondary CTA, no coloured accents, gradients, neon or decorative cards. Distinct section layouts use only white, near-white, grey and black.
+- Closing experience: TEDxIIMT-inspired editorial CTA and full-width dark footer in monochrome only. Footer uses one brand column, three numbered navigation/work/connect columns, a restrained multi-line divider, and a compact legal/back-to-top strip. No TED red or unrelated event artwork is reused.
 - Motion: short, purposeful hover/reveal transitions only. No hidden cursor, matrix background, forced scrolling, exaggerated parallax or decorative effects that distract.
 - Accessibility: keyboard focus, semantic headings, skip link, mobile navigation, reduced-motion support.
 - Project presentation: curated selected work first; all other tracked projects in a searchable/filterable editorial index (not a wall of identical cards).
