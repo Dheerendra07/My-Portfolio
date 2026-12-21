@@ -172,3 +172,16 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - Credentials: left Microsoft Learn summary and learning-area grid; right seven credential cards (first four in 2 columns, last three in 3 columns), with All Credentials / Certifications / Badges / Simulations filters. Credential links open the public profile and are labelled Profile because per-award URLs are not recorded.
 - Desktop breakpoint target begins at 1121px; user asked to defer mobile-specific visual work. Existing smaller-screen fallback remains but was not the target of this pass.
 - Desktop QA is static: JS/data execution simulation, all filter handlers, data counts, HTML section/ID/anchor integrity and CSS delimiter balance passed. Actual browser screenshot QA is still unverified.
+
+## iOS visual fidelity repair pass (branch: desktop-ios-visual-system)
+
+- User feedback: previous deployed version had the broad layout, but did not feel sufficiently like the supplied iOS portfolio references.
+- Root cause found: the stylesheet had grown to 108 KB through several appended override layers. A single consolidated desktop visual system replaced those layers; current CSS is approximately 67 KB.
+- Desktop surfaces now use a soft graph-paper canvas, translucent floating navigation, blur/saturation, high-radius white panels, restrained shadows, pill segmented controls, and subtle brand/status tints.
+- Hero is sized to the reference's two-panel 60/40 composition, approximately 570px high at 1536×864.
+- Selected work now uses the reference's visibly asymmetric 2:1 / 1:2 composition (8/4 then 4/8 grid spans), rather than the earlier 7/5 interpretation.
+- Archive toolbar reordered to search on the left, category segmented control in the centre, and status dropdown on the right. Project rows remain horizontal.
+- Credentials maintain the left Microsoft panel and right-side 2 / 2 / 3 certificate grid. Microsoft topic tiles and proof-card surfaces share the same glass/card language.
+- Header social links use simple inline SVG glyphs rather than text placeholders.
+- Functional JS simulation continues to render 4 featured projects, 6 archive rows, 7 credential cards, 2 study tracks, 4 grouped timeline blocks and 3 skill groups. Selected-work, index category/status, and credential filters were simulated.
+- Browser screenshot comparison remains unverified because the connected TinyFish browser wallet has a negative balance. The user must not be told the page is pixel-perfect until desktop screenshots have actually been compared.
