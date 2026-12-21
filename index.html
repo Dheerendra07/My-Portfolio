@@ -32,8 +32,12 @@
     </nav>
     <div class="header-actions">
       <a class="header-resume" href="assets/Dheerendra_s_resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/Dheerendra07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon">GH</a>
-      <a href="https://www.linkedin.com/in/dheerendra-singh-83443227b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">in</a>
+      <a href="https://github.com/Dheerendra07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.6M15 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 6a4.3 4.3 0 0 0-.1-3.2S17.3 2.5 15 4a13.2 13.2 0 0 0-6 0C6.7 2.5 5.6 2.8 5.6 2.8A4.3 4.3 0 0 0 5.5 6a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.9 5.7 5.6 6A2.8 2.8 0 0 0 9 17.8V21"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/dheerendra-singh-83443227b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5v.01M10 19v-6.1a3.1 3.1 0 0 1 6.2 0V19M10 9v10"/></svg>
+      </a>
     </div>
   </header>
 
@@ -92,14 +96,14 @@
         <span class="index-total-pill"><i></i> 10 total projects indexed</span>
       </div>
       <div class="project-controls" data-reveal>
+        <label class="search-field"><span class="visually-hidden">Search projects</span><span class="search-icon" aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search all projects..." autocomplete="off"></label>
         <div class="filter-list" id="project-filters" role="group" aria-label="Filter projects">
           <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All (10)</button>
           <button class="filter-button" type="button" data-filter="product" aria-pressed="false">Products</button>
-          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web & UI</button>
+          <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web &amp; UI</button>
           <button class="filter-button" type="button" data-filter="prototype" aria-pressed="false">Prototypes</button>
           <button class="filter-button" type="button" data-filter="research" aria-pressed="false">Research</button>
         </div>
-        <label class="search-field"><span class="visually-hidden">Search projects</span><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search all projects..." autocomplete="off"></label>
         <label class="status-filter-wrap"><span class="visually-hidden">Filter by status</span><select class="status-filter" id="project-status-filter" aria-label="Filter projects by status">
           <option value="all">Filter by status</option><option value="deployed">Deployed</option><option value="preview">Preview</option><option value="attention">Launch / check needed</option><option value="building">In development</option><option value="legacy">Legacy</option><option value="prototype">Prototype</option>
         </select></label>
