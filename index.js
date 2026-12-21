@@ -245,7 +245,7 @@ function matchesProject(project) {
         '<div class="credential-provider-row"><span class="credential-provider-mark credential-mark-' + escapeHTML(credential.category) + '">' + mark + '</span>' +
           '<div><h3>' + escapeHTML(credential.title) + '</h3><p>' + escapeHTML(credential.issuer) + ' · ' + escapeHTML(credential.date) + '</p></div></div>' +
         '<div class="credential-proof"><span class="proof-check">✓</span><span>' + escapeHTML(credential.detail) + '</span></div>' +
-        '<p class="credential-source-note">' + escapeHTML(credential.sourceStatus) + '</p></article>';
+        '</article>';
     }).join("");
     if (filtersRoot) {
       $$(".credential-filter", filtersRoot).forEach((button) => {
