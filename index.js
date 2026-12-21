@@ -56,6 +56,7 @@
       .map((id) => projectMap.get(id))
       .filter((project) => project && matchesFeaturedProject(project));
     featuredRoot.hidden = matches.length === 0;
+    featuredRoot.classList.toggle("is-filtered", activeShowcaseFilter !== "all" || Boolean(searchTerm));
     featuredRoot.innerHTML = matches.map((project, index) => {
       const number = String(index + 1).padStart(2, "0");
       const marks = { "project-autopsy": "PA", labtrace: "LT", "family-archive": "FA", "aktu-portal": "AK" };
