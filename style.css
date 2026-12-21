@@ -794,3 +794,20 @@ h1 em,h2 em { color:#858585; font-style:normal; font-weight:750; }
   .entry-actions > * { max-width:100%; }
   .showcase-visual,.art-browser { min-width:0; width:100%; }
 }
+
+
+/* Keep complex mock UI legible in the smaller project tiles */
+.showcase-project--tile .art-research-layout {
+  grid-template-columns:56px minmax(0,1fr);
+  min-height:190px;
+}
+.showcase-project--tile .art-source-panel { display:none; }
+.showcase-project--tile .art-research-layout>aside { min-width:0; font-size:6px; }
+.showcase-project--tile .art-paper { min-width:0; margin:10px 8px; padding:11px 9px; }
+.showcase-project--tile .art-app-layout { grid-template-columns:70px minmax(0,1fr); }
+.showcase-project--tile .art-app-rail { min-width:0; padding:14px 8px; font-size:6px; }
+.showcase-project--tile .art-app-main { min-width:0; padding:13px 10px; }
+.showcase-project--tile .art-map-nodes { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+.showcase-project--tile .art-map-node { padding:7px 3px; font-size:6px; }
+.showcase-project--tile .art-aktu-row { grid-template-columns:40px minmax(0,1fr) 48px; gap:5px; }
+.showcase-project--tile .art-aktu-row>b { min-width:0; overflow-wrap:anywhere; }
