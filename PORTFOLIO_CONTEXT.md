@@ -59,7 +59,7 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 
 ## Learning / activity archive evidence (2026)
 
-- Jan–May: no reliable dated source reconstructed in the present audit. Keep marked as unknown until the user supplies records.
+- Jan–May: no reliable dated source reconstructed in the present audit. In the public UI, group these five months into one compact archive-gap entry rather than repeating five long placeholders.
 - June: `Portfolio` commit on 25 Jun 2026. First public one-file portfolio.
 - July: 9 commits in `javascript-array-methods`; 17 commits in `Smart-Quiz---AI`. Array methods, Smart Quiz AI features and AI PDF Teacher flow.
 - August: developer-learning-notes (JSON/XML and related structured-data notes), RAG-Learning-from-scratch, DBMS-Practice-Concept, and 47 Smart-Quiz---AI commits. Gemini Certified Student (18 Aug) and three HP LIFE records (19 Aug).
