@@ -776,3 +776,21 @@ h1 em,h2 em { color:#858585; font-style:normal; font-weight:750; }
 @media (prefers-reduced-motion:reduce) {
   .showcase-project,.art-browser,.project-entry,.study-track { transition:none !important; }
 }
+
+
+/* Explicit visibility and column resets for tablet/mobile */
+@media (max-width:900px) {
+  .entry-status { display:flex; }
+}
+@media (max-width:760px) {
+  .featured-work { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .showcase-project--lead,.showcase-project--tile { grid-column:1; }
+  .showcase-project--tile { height:auto; }
+}
+@media (max-width:560px) {
+  .project-entry { grid-template-columns:24px minmax(0,1fr); }
+  .entry-status { white-space:normal; min-width:0; }
+  .entry-actions { min-width:0; }
+  .entry-actions > * { max-width:100%; }
+  .showcase-visual,.art-browser { min-width:0; width:100%; }
+}
