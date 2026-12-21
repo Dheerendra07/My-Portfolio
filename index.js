@@ -38,7 +38,7 @@
           '<p>' + escapeHTML(project.summary) + '</p>' +
           '<div class="feature-stack">' + project.stack.slice(0, 5).map((item) => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
           '<div class="feature-actions">' + linkMarkup(project.demo, project.demo ? "Open project" : "", "feature-link") +
-            linkMarkup(project.repo, "Source repository", "feature-link") +
+            (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
           '</div>' +
         '</div>' +
         '<div class="feature-side"><span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(project.status) + '</span><span class="feature-arrow" aria-hidden="true">↗</span></div>' +
@@ -67,7 +67,7 @@
         '<span class="entry-number mono">' + number + '</span>' +
         '<div class="entry-title-wrap"><p class="entry-kicker mono">' + escapeHTML(project.kind) + ' · ' + escapeHTML(project.year) + '</p><h4>' + escapeHTML(project.title) + '</h4></div>' +
         '<span class="entry-status"><i class="status-dot status-dot-' + escapeHTML(project.statusKind) + '"></i>' + escapeHTML(project.status) + '</span>' +
-        '<div class="entry-actions">' + linkMarkup(project.demo, "Live", "entry-link") + linkMarkup(project.repo, "Code", "entry-link") +
+        '<div class="entry-actions">' + linkMarkup(project.demo, "Live", "entry-link") + (project.repo ? linkMarkup(project.repo, "Code", "entry-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
           '<button class="entry-expand" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(project.id) + '">Details <span aria-hidden="true">+</span></button>' +
         '</div>' +
         '<div class="entry-detail" id="detail-' + escapeHTML(project.id) + '" hidden>' +

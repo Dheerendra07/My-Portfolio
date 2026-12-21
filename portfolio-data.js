@@ -18,7 +18,7 @@ window.PORTFOLIO_DATA = {
       status: "Deployed · owner-reported URL",
       statusKind: "deployed",
       demo: "https://project-autopsy.onrender.com",
-      repo: "https://github.com/Dheerendra07/Project-Autopsy",
+      repo: "",
       note: "Private source repository. Live URL is from the existing project record; service ownership was not visible in the connected Render workspace during this audit."
     },
     {
@@ -42,8 +42,8 @@ window.PORTFOLIO_DATA = {
       status: "Deployed · runtime recheck needed",
       statusKind: "attention",
       demo: "https://family-archive-foundation.onrender.com",
-      repo: "https://github.com/Dheerendra07/family-archive-foundation",
-      note: "Latest Render deploy is marked live, but a previous user-reported Internal Server Error means runtime health must be rechecked before calling it healthy."
+      repo: "",
+      note: "Private source repository. Latest Render deploy is marked live, but a previous user-reported Internal Server Error means runtime health must be rechecked before calling it healthy."
     },
     {
       id: "aktu-portal", title: "AKTU Syllabus Portal", category: "web",
@@ -66,8 +66,8 @@ window.PORTFOLIO_DATA = {
       status: "In active development",
       statusKind: "building",
       demo: "",
-      repo: "https://github.com/Dheerendra07/Smart-study-path",
-      note: "This is the canonical repository for the new product. The older Smart Quiz repository is retained as a legacy reference and is not the source of truth for new work."
+      repo: "",
+      note: "Private source repository. This is the canonical repository for the new product. The older Smart Quiz repository is retained as a legacy reference and is not the source of truth for new work."
     },
     {
       id: "smart-quiz", title: "Smart Quiz AI", category: "product",
@@ -78,8 +78,8 @@ window.PORTFOLIO_DATA = {
       status: "Legacy app · deployed",
       statusKind: "legacy",
       demo: "https://smart-quiz-ai-t4r7.onrender.com",
-      repo: "https://github.com/Dheerendra07/Smart-Quiz---AI",
-      note: "Hosted service is recorded as live. Smart Study Path is the canonical successor; this entry documents the earlier project."
+      repo: "",
+      note: "Private source repository. Hosted service is recorded as live. Smart Study Path is the canonical successor; this entry documents the earlier project."
     },
     {
       id: "tedxiimt", title: "TEDxIIMT Prototype", category: "web",
@@ -170,7 +170,7 @@ window.PORTFOLIO_DATA = {
       source: "GitHub repositories: javascript-array-methods and Smart-Quiz---AI · July 2026 commit history. Original course/video source not recorded.",
       links: [
         { label: "Array methods notes", url: "https://github.com/Dheerendra07/javascript-array-methods" },
-        { label: "Smart Quiz AI", url: "https://github.com/Dheerendra07/Smart-Quiz---AI" }
+        { label: "Legacy Smart Quiz AI app", url: "https://smart-quiz-ai-t4r7.onrender.com" }
       ]
     },
     {
@@ -200,7 +200,6 @@ window.PORTFOLIO_DATA = {
       used: "Student platform architecture and a campus booking prototype",
       source: "GitHub repositories: Smart-study-path and CampusSlot · October 2026. The repo README identifies Smart-study-path as the canonical product source.",
       links: [
-        { label: "Smart Study Path", url: "https://github.com/Dheerendra07/Smart-study-path" },
         { label: "CampusSlot", url: "https://github.com/Dheerendra07/CampusSlot" }
       ]
     },
@@ -217,8 +216,6 @@ window.PORTFOLIO_DATA = {
       used: "Developer tooling, family archive, research intelligence and education platform",
       source: "GitHub commit history and project READMEs for Project-Autopsy, family-archive-foundation, LABTRACE and AKTU-Syllabus-Portal · December 2026. Exact first-learning dates and external course sources are not recorded.",
       links: [
-        { label: "Project Autopsy", url: "https://github.com/Dheerendra07/Project-Autopsy" },
-        { label: "Family Archive", url: "https://github.com/Dheerendra07/family-archive-foundation" },
         { label: "LABTRACE", url: "https://github.com/Dheerendra07/LABTRACE" },
         { label: "AKTU Portal", url: "https://github.com/Dheerendra07/AKTU-Syllabus-Portal" }
       ]

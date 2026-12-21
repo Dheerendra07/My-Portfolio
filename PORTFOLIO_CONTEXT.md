@@ -81,7 +81,7 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 
 - Rebuild commit: `3aa64183f194f23e87c4886dd0e0d601ecf1c116` on `main`.
 - Public GitHub Pages URL confirmed: https://dheerendra07.github.io/My-Portfolio/ . Page metadata/title and the `index.js`, `portfolio-data.js`, and `style.css` assets were fetched from the hosted URL after the commit.
-- JavaScript syntax checks passed for `index.js` and `portfolio-data.js`. A browser-level visual review is still recommended on mobile and desktop; this session did not verify every interaction in a full browser.
+- JavaScript syntax checks passed for `index.js` and `portfolio-data.js`. Live browser QA on 21 Dec 2026 verified featured work, all 10 project entries, all 12 timeline months, credential and skill sections, project details, search and category filtering; no visible runtime errors were observed. A full visual/keyboard review across phone, tablet and desktop widths remains recommended.
 
 ## Immediate follow-up checklist
 
