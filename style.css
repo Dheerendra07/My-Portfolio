@@ -771,10 +771,10 @@ button { -webkit-tap-highlight-color:transparent; }
   transition:transform .24s var(--ios-ease),box-shadow .24s ease,border-color .24s ease;
 }
 .showcase-project:hover { transform:translateY(-3px); box-shadow:var(--ios-shadow-hover); border-color:#fff; }
-.showcase-project--item-0 { grid-column:span 7; }
-.showcase-project--item-1 { grid-column:span 5; }
-.showcase-project--item-2 { grid-column:span 5; }
-.showcase-project--item-3 { grid-column:span 7; }
+.showcase-project--item-0 { grid-column:span 8; }
+.showcase-project--item-1 { grid-column:span 4; }
+.showcase-project--item-2 { grid-column:span 4; }
+.showcase-project--item-3 { grid-column:span 8; }
 .showcase-card-top { display:flex; align-items:center; gap:12px; margin-bottom:15px; }
 .showcase-mark {
   width:38px;
