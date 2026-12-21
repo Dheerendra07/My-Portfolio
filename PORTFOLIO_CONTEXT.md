@@ -20,7 +20,7 @@ Read this file before making any portfolio change. The portfolio is a living pro
 
 ## Design and experience decisions
 
-- Direction: quiet, dark editorial interface; strong typographic hierarchy; restrained indigo accent (`#8c83ff` / `#aaa4ff`); generous whitespace; subtle surface depth.
+- Direction: complete light-mode editorial interface; bright white and cool-neutral surfaces, dark readable typography, restrained indigo accent (`#4f5fce`), generous whitespace and subtle borders/shadows. No dark sections, neon, matrix effects or glassy over-decoration.
 - Motion: short, purposeful hover/reveal transitions only. No hidden cursor, matrix background, forced scrolling, exaggerated parallax or decorative effects that distract.
 - Accessibility: keyboard focus, semantic headings, skip link, mobile navigation, reduced-motion support.
 - Project presentation: curated selected work first; all other tracked projects in a searchable/filterable editorial index (not a wall of identical cards).
@@ -91,6 +91,7 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - [ ] Recheck Family Archive runtime and LABTRACE Moss validation before changing their status labels.
 - [ ] Add new projects and dated activity to `portfolio-data.js` and this file together.
 - [ ] Review mobile / tablet / desktop after the correct portfolio URL is confirmed.
+- [ ] Review the light-mode redesign preview branch before merging to main and publishing.
 
 ## Files
 
