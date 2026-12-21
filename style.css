@@ -119,7 +119,7 @@ h1 em,h2 em { color:#858585; font-style:normal; font-weight:750; }
 .entry-kicker { margin:0 0 3px; color:#999; font-size:8px; }
 .entry-title-wrap h4 { margin:0; font-size:14px; letter-spacing:-.02em; }
 .entry-status { display:flex; align-items:center; gap:7px; color:#777; font-size:10px; }
-.status-dot-deployed,.status-dot-preview,.status-dot-active,.status-dot-legacy,.status-dot-prototype { background:#888; }
+.status-dot-deployed,.status-dot-preview,.status-dot-active,.status-dot-legacy,.status-dot-prototype,.status-dot-attention,.status-dot-building { background:#888 !important; }
 .entry-actions { display:flex; align-items:center; justify-content:flex-end; gap:13px; white-space:nowrap; }
 .entry-link,.entry-expand { color:#222; font-size:10px; font-weight:750; }
 .entry-expand { border:0; background:transparent; cursor:pointer; padding:3px 0; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#bbb; }
