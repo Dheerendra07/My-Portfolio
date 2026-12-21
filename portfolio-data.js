@@ -132,29 +132,9 @@ window.PORTFOLIO_DATA = {
   ],
   learningTimeline: [
     {
-      month: "January", year: "2026", state: "gap",
-      summary: "Activity not yet reconstructed from the available repository and credential records.",
-      source: "No reliable dated source found during this audit."
-    },
-    {
-      month: "February", year: "2026", state: "gap",
-      summary: "Activity not yet reconstructed from the available repository and credential records.",
-      source: "No reliable dated source found during this audit."
-    },
-    {
-      month: "March", year: "2026", state: "gap",
-      summary: "Activity not yet reconstructed from the available repository and credential records.",
-      source: "No reliable dated source found during this audit."
-    },
-    {
-      month: "April", year: "2026", state: "gap",
-      summary: "Activity not yet reconstructed from the available repository and credential records.",
-      source: "No reliable dated source found during this audit."
-    },
-    {
-      month: "May", year: "2026", state: "gap",
-      summary: "Activity not yet reconstructed from the available repository and credential records.",
-      source: "No reliable dated source found during this audit."
+      month: "Jan–May", year: "2026", state: "gap",
+      summary: "No reliable dated activity has been reconstructed for this period yet.",
+      source: "Archive gap · records can be added when dated evidence is available."
     },
     {
       month: "June", year: "2026", state: "repo",
