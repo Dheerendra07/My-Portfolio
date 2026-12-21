@@ -1675,3 +1675,31 @@ button { -webkit-tap-highlight-color:transparent; }
   .credential-layout { grid-template-columns:minmax(255px,.8fr) minmax(0,1.5fr); }
   .credential-card:nth-child(n+5) { grid-column:span 6; }
 }
+
+
+/* Small screenshot details: monogram chip, category rails and filter empty state */
+@media (min-width:1121px) {
+  .hero-monogram {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    align-self:flex-start;
+    width:37px;
+    height:37px;
+    margin:12px 0 8px;
+    border:1px solid #e3e6ef;
+    border-radius:50%;
+    background:#fff;
+    color:#666e7e;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:-.06em;
+    box-shadow:0 2px 7px rgba(22,28,43,.04);
+  }
+  .hero-monogram span { color:var(--brand); }
+  .credential-feature { justify-content:flex-start; }
+  .credential-feature .microsoft-card-meta { margin-top:auto; }
+}
+.featured-work.is-filtered .showcase-project { grid-column:1 / -1; }
+.work-filters { scrollbar-width:none; }
+.work-filters::-webkit-scrollbar { display:none; }
