@@ -18,6 +18,13 @@ Read this file before making any portfolio change. The portfolio is a living pro
 - GitHub repository metadata confirms GitHub Pages is enabled and the configured homepage is https://dheerendra07.github.io/My-Portfolio/ . The rebuilt page title/content shell and all three front-end assets were fetched successfully from this public URL after the rebuild commit.
 - No portfolio service was found in the connected primary Render workspace; GitHub Pages is the portfolio host. The older `Portfolio` repository also reports Pages enabled but has no homepage value, so it remains archived and unchanged.
 
+## Latest visual refinement (working branch: editorial-footer-refinement)
+
+- The prior version felt like a generic landing page because it used text-only project rows and an oversized anonymous hero headline. The current refinement makes the owner identity the hero and makes the selected work section a visual project-led case-study gallery.
+- Project preview panels are CSS-built illustrative interface studies, explicitly labelled as such; they are not claimed to be screenshots of deployed products.
+- Selected work: one dominant Project Autopsy feature plus three distinct visual project previews for LABTRACE, Family Archive and AKTU Syllabus Portal. Remaining projects stay in the searchable archive.
+- Learning chronology is grouped into four eras (June; July–August; September–October; November–December), with source/evidence collapsed by default; Jan–May stays one short archive note. Month-level records and links remain present in the data.
+
 ## Design and experience decisions
 
 - Direction: monochrome minimalist editorial interface matching the supplied Hika Deme reference: white canvas, black and grey typography only, generous empty space, simple centered navigation, bold oversized left-aligned hero, black pill CTA, outlined secondary CTA, no coloured accents, gradients, neon or decorative cards. Distinct section layouts use only white, near-white, grey and black.
