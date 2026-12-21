@@ -256,43 +256,43 @@ window.PORTFOLIO_DATA = {
   ],
   credentials: [
     {
-      title: "Gemini Certified Student", issuer: "Google", date: "18 Aug 2026",
+      title: "Gemini Certified Student", issuer: "Google", date: "18 Aug 2026", category: "certification",
       detail: "Credential recorded as valid through 2029.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Profile-level link; individual award URL not recorded."
     },
     {
-      title: "HP LIFE — AI", issuer: "HP LIFE", date: "19 Aug 2026",
+      title: "HP LIFE — AI", issuer: "HP LIFE", date: "19 Aug 2026", category: "certification",
       detail: "AI learning credential.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Profile-level link; individual award URL not recorded."
     },
     {
-      title: "HP LIFE — Agile Project Management", issuer: "HP LIFE", date: "19 Aug 2026",
+      title: "HP LIFE — Agile Project Management", issuer: "HP LIFE", date: "19 Aug 2026", category: "certification",
       detail: "Project management learning credential.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Profile-level link; individual award URL not recorded."
     },
     {
-      title: "HP LIFE Ambassador", issuer: "HP LIFE", date: "19 Aug 2026",
+      title: "HP LIFE Ambassador", issuer: "HP LIFE", date: "19 Aug 2026", category: "badge",
       detail: "Ambassador recognition.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Profile-level link; individual award URL not recorded."
     },
     {
-      title: "Google Cloud BigQuery ML Skill Badge", issuer: "Google Cloud", date: "Date not recorded",
+      title: "Google Cloud BigQuery ML Skill Badge", issuer: "Google Cloud", date: "Date not recorded", category: "badge",
       detail: "Hands-on skill badge.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Profile-level link; individual award URL not recorded."
     },
     {
-      title: "Deloitte Technology Job Simulation", issuer: "Deloitte / Forage", date: "Date not recorded",
+      title: "Deloitte Technology Job Simulation", issuer: "Deloitte / Forage", date: "Date not recorded", category: "simulation",
       detail: "Technology job simulation.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Credential named in the existing portfolio record; individual award URL not recorded."
     },
     {
-      title: "Forage Product Management Job Simulation", issuer: "Forage", date: "Date not recorded",
+      title: "Forage Product Management Job Simulation", issuer: "Forage", date: "Date not recorded", category: "simulation",
       detail: "Product management job simulation.",
       url: "https://www.credly.com/users/dheerendra-singh.e4830387",
       sourceStatus: "Credential named in the existing portfolio record; individual award URL not recorded."

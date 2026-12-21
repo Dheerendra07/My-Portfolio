@@ -22,9 +22,24 @@
   const projectSearch = $("#project-search");
   const filters = $("#project-filters");
   let activeFilter = "all";
+  let activeStatus = "all";
+  let activeShowcaseFilter = "all";
+  let activeCredentialFilter = "all";
   let searchTerm = "";
 
-    function renderProjectArt(project) {
+    const showcaseGroups = {
+    "project-autopsy": "developer-tools",
+    labtrace: "research",
+    "family-archive": "private-apps",
+    "aktu-portal": "academic"
+  };
+  function matchesFeaturedProject(project) {
+    const groupMatch = activeShowcaseFilter === "all" || showcaseGroups[project.id] === activeShowcaseFilter;
+    const haystack = [project.title, project.kind, project.summary, project.stack.join(" ")].join(" ").toLowerCase();
+    return groupMatch && haystack.includes(searchTerm);
+  }
+
+  function renderProjectArt(project) {
     const art = {
       "project-autopsy": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>PROJECT AUTOPSY / WORKSPACE</span><b>INTERFACE STUDY</b></div><div class="art-app-layout"><aside class="art-app-rail"><span>WORKSPACE</span><strong>Overview</strong><span>Repository</span><span>Architecture</span><span>Dependencies</span><span>History</span></aside><div class="art-app-main"><div class="art-app-heading"><div><small>REPOSITORY ANALYSIS</small><strong>System overview</strong></div><span class="art-small-pill">LOCAL VIEW</span></div><div class="art-map"><div class="art-map-node art-node-main">Application</div><div class="art-map-branches"><span></span><span></span><span></span></div><div class="art-map-nodes"><div class="art-map-node">API layer</div><div class="art-map-node">Data layer</div><div class="art-map-node">Services</div></div></div><div class="art-code-lines"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>',
       "labtrace": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>LABTRACE / RESEARCH DESK</span><b>INTERFACE STUDY</b></div><div class="art-research-layout"><aside><small>LIBRARY</small><span>Research inbox</span><span>Saved papers</span><span>Experiments</span><span>Lab notes</span></aside><div class="art-paper"><small>RESEARCH NOTE / SOURCE VIEW</small><h4>Understanding the evidence</h4><p>Paper summary and linked findings</p><div class="art-paper-rule"></div><i></i><i></i><i></i><div class="art-citation"><span>01</span><div><b>Source reference</b><small>Page-level citation · version tracked</small></div></div><div class="art-citation"><span>02</span><div><b>Supporting passage</b><small>Evidence linked to the answer</small></div></div></div><div class="art-source-panel"><small>SOURCES</small><b>Linked records</b><span></span><span></span><span></span></div></div></div>',
@@ -39,48 +54,48 @@
     if (!featuredRoot) return;
     const matches = data.featured
       .map((id) => projectMap.get(id))
-      .filter((project) => project && matchesProject(project));
+      .filter((project) => project && matchesFeaturedProject(project));
     featuredRoot.hidden = matches.length === 0;
+    featuredRoot.classList.toggle("is-filtered", activeShowcaseFilter !== "all" || Boolean(searchTerm));
     featuredRoot.innerHTML = matches.map((project, index) => {
       const number = String(index + 1).padStart(2, "0");
-      const featureClass = "showcase-project " +
+      const marks = { "project-autopsy": "PA", labtrace: "LT", "family-archive": "FA", "aktu-portal": "AK" };
+      const cardClass = "showcase-project " +
         (index === 0 ? "showcase-project--lead " : "showcase-project--tile ") +
-        "showcase-project--" + escapeHTML(project.id);
-      return '<article class="' + featureClass + '" data-reveal>' + renderProjectArt(project) +
-        '<div class="showcase-info"><div class="showcase-meta mono"><span>SELECTED PROJECT / ' + number + '</span><span>' + escapeHTML(project.year) + '</span></div>' +
-        '<h3>' + escapeHTML(project.title) + '</h3><p class="showcase-kind">' + escapeHTML(project.kind) + '</p>' +
+        "showcase-project--item-" + index + " showcase-project--" + escapeHTML(project.id);
+      return '<article class="' + cardClass + '" data-reveal>' +
+        '<div class="showcase-card-top"><span class="showcase-mark" aria-hidden="true">' + (marks[project.id] || "DS") + '</span>' +
+          '<div class="showcase-card-meta"><span class="mono">SELECTED PROJECT / ' + number + '</span><span class="showcase-year">' + escapeHTML(project.year) + '</span></div></div>' +
+        '<h3>' + escapeHTML(project.title) + '</h3>' +
+        '<div class="showcase-badges"><span class="showcase-kind">' + escapeHTML(project.kind) + '</span><span class="status-pill status-' + escapeHTML(project.statusKind) + '"><i></i>' + escapeHTML(project.status) + '</span></div>' +
         '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p>' +
         '<div class="showcase-role"><span class="mono">CONTRIBUTION</span><span>' + escapeHTML(project.role) + '</span></div>' +
         '<div class="feature-stack">' + project.stack.slice(0, 5).map((item) => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
-        '<div class="showcase-actions">' + linkMarkup(project.demo, project.demo ? "Open project" : "", "feature-link") +
-        (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
-        '<span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(project.status) + '</span></div></div></article>';
+        '<div class="showcase-actions">' + linkMarkup(project.demo, "Open project", "feature-link") +
+          (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
+        '</div></article>';
     }).join("");
     observeReveals(featuredRoot);
   }
 
 function matchesProject(project) {
     const categoryMatch = activeFilter === "all" || project.category === activeFilter;
+    const statusMatch = activeStatus === "all" || project.statusKind === activeStatus;
     const haystack = [project.title, project.kind, project.summary, project.stack.join(" "), project.status].join(" ").toLowerCase();
-    return categoryMatch && haystack.includes(searchTerm);
+    return categoryMatch && statusMatch && haystack.includes(searchTerm);
   }
 
   function renderProjects() {
     if (!projectRoot) return;
     const featuredIds = new Set(data.featured);
-    const featuredMatches = data.featured
-      .map((id) => projectMap.get(id))
-      .filter((project) => project && matchesProject(project));
-    const archiveItems = data.projects.filter(
-      (project) => !featuredIds.has(project.id) && matchesProject(project)
-    );
-    const isDefaultArchive = activeFilter === "all" && !searchTerm;
+    const featuredMatches = data.featured.map((id) => projectMap.get(id)).filter((project) => project && matchesProject(project));
+    const archiveItems = data.projects.filter((project) => !featuredIds.has(project.id) && matchesProject(project));
+    const isDefaultArchive = activeFilter === "all" && activeStatus === "all" && !searchTerm;
     const totalMatches = featuredMatches.length + archiveItems.length;
 
     $("#project-count").textContent = isDefaultArchive
-      ? String(archiveItems.length).padStart(2, "0") + " MORE PROJECTS · " +
-        String(featuredMatches.length).padStart(2, "0") + " FEATURED ABOVE"
-      : String(totalMatches).padStart(2, "0") + " MATCHING PROJECTS";
+      ? String(archiveItems.length).padStart(2, "0") + " more projects · " + String(featuredMatches.length).padStart(2, "0") + " featured above · Tracked and updated across 2026"
+      : String(totalMatches).padStart(2, "0") + " matching projects · " + String(featuredMatches.length).padStart(2, "0") + " featured above";
 
     if (!archiveItems.length) {
       projectRoot.innerHTML = totalMatches
@@ -91,22 +106,35 @@ function matchesProject(project) {
 
     projectRoot.innerHTML = archiveItems.map((project) => {
       const number = String(data.projects.indexOf(project) + 1).padStart(2, "0");
+      const categoryLabel = project.category === "web" ? "Web & UI" : project.category === "product" ? "Product" : project.category === "prototype" ? "Prototype" : "Research";
       return '<article class="project-entry" data-project="' + escapeHTML(project.id) + '">' +
         '<span class="entry-number mono">' + number + '</span>' +
-        '<div class="entry-title-wrap"><p class="entry-kicker mono">' + escapeHTML(project.kind) + ' · ' + escapeHTML(project.year) + '</p><h4>' + escapeHTML(project.title) + '</h4></div>' +
-        '<span class="entry-status"><i class="status-dot status-dot-' + escapeHTML(project.statusKind) + '"></i>' + escapeHTML(project.status) + '</span>' +
-        '<div class="entry-actions">' + linkMarkup(project.demo, "Live", "entry-link") + (project.repo ? linkMarkup(project.repo, "Code", "entry-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
+        '<div class="entry-title-wrap"><p class="entry-kicker mono">' + escapeHTML(project.kind) + '</p><h4>' + escapeHTML(project.title) + '</h4><p class="entry-summary">' + escapeHTML(project.summary) + '</p></div>' +
+        '<span class="entry-category">' + escapeHTML(project.year) + ' · ' + categoryLabel + '</span>' +
+        '<span class="entry-status status-text status-' + escapeHTML(project.statusKind) + '"><i></i>' + escapeHTML(project.status) + '</span>' +
+        '<div class="entry-actions">' + linkMarkup(project.demo, "Live", "entry-link") + (project.repo ? linkMarkup(project.repo, "Code", "entry-link") : '') +
           '<button class="entry-expand" type="button" aria-expanded="false" aria-controls="detail-' + escapeHTML(project.id) + '">Details <span aria-hidden="true">+</span></button>' +
         '</div>' +
         '<div class="entry-detail" id="detail-' + escapeHTML(project.id) + '" hidden>' +
           '<p>' + escapeHTML(project.summary) + '</p>' +
           '<div class="detail-meta"><span><b>Contribution</b>' + escapeHTML(project.role) + '</span><span><b>Stack</b>' + escapeHTML(project.stack.join(" · ")) + '</span></div>' +
-          '<p class="detail-note">' + escapeHTML(project.note) + '</p>' +
-        '</div>' +
-      '</article>';
+          '<p class="detail-note">' + escapeHTML(project.note) + '</p></div></article>';
     }).join("");
     observeReveals(projectRoot);
   }
+
+  const workFilters = $("#work-filters");
+  workFilters?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-work-filter]");
+    if (!button) return;
+    activeShowcaseFilter = button.dataset.workFilter;
+    $$(".work-filter", workFilters).forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderFeatured();
+  });
 
   filters?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
@@ -123,6 +151,12 @@ function matchesProject(project) {
 
   projectSearch?.addEventListener("input", () => {
     searchTerm = projectSearch.value.trim().toLowerCase();
+    renderFeatured();
+    renderProjects();
+  });
+
+  $("#project-status-filter")?.addEventListener("change", (event) => {
+    activeStatus = event.target.value;
     renderFeatured();
     renderProjects();
   });
@@ -191,17 +225,44 @@ function matchesProject(project) {
       }).join("") + '</div>';
   }
 
-function renderCredentials() {
+  function renderCredentials() {
     const root = $("#credential-list");
+    const filtersRoot = $("#credential-filters");
     if (!root) return;
-    root.innerHTML = data.credentials.map((credential, index) =>
-      '<article class="credential-row" data-reveal>' +
-        '<span class="credential-index mono">' + String(index + 1).padStart(2, "0") + '</span>' +
-        '<div><h3>' + escapeHTML(credential.title) + '</h3><p>' + escapeHTML(credential.issuer) + ' · ' + escapeHTML(credential.date) + '</p><small>' + escapeHTML(credential.detail) + '</small></div>' +
-        linkMarkup(credential.url, "Verify", "credential-link") +
-      '</article>'
-    ).join("");
+    const credentials = data.credentials.filter((credential) =>
+      activeCredentialFilter === "all" || credential.category === activeCredentialFilter
+    );
+    const categoryLabels = { certification: "Certification", badge: "Badge", simulation: "Simulation" };
+    root.innerHTML = credentials.map((credential) => {
+      const originalIndex = data.credentials.indexOf(credential) + 1;
+      const mark = credential.issuer.includes("Google Cloud") ? "GC" :
+        credential.issuer.includes("Google") ? "G" :
+        credential.issuer.includes("HP LIFE") ? "hp" :
+        credential.issuer.includes("Deloitte") ? "D" : "F";
+      return '<article class="credential-card credential-card--' + escapeHTML(credential.category) + '" data-reveal>' +
+        '<div class="credential-card-top"><span class="mono credential-index">' + String(originalIndex).padStart(2, "0") + ' · ' + categoryLabels[credential.category] + '</span>' +
+          '<a class="credential-link" href="' + escapeHTML(credential.url) + '" target="_blank" rel="noopener noreferrer">Profile ↗</a></div>' +
+        '<div class="credential-provider-row"><span class="credential-provider-mark credential-mark-' + escapeHTML(credential.category) + '">' + mark + '</span>' +
+          '<div><h3>' + escapeHTML(credential.title) + '</h3><p>' + escapeHTML(credential.issuer) + ' · ' + escapeHTML(credential.date) + '</p></div></div>' +
+        '<div class="credential-proof"><span class="proof-check">✓</span><span>' + escapeHTML(credential.detail) + '</span></div>' +
+        '</article>';
+    }).join("");
+    if (filtersRoot) {
+      $$(".credential-filter", filtersRoot).forEach((button) => {
+        const active = button.dataset.credentialFilter === activeCredentialFilter;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+    observeReveals(root);
   }
+
+  $("#credential-filters")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-credential-filter]");
+    if (!button) return;
+    activeCredentialFilter = button.dataset.credentialFilter;
+    renderCredentials();
+  });
 
   function renderSkills() {
     const root = $("#skill-groups");
