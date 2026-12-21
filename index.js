@@ -23,10 +23,23 @@
   const filters = $("#project-filters");
   let activeFilter = "all";
   let activeStatus = "all";
+  let activeShowcaseFilter = "all";
   let activeCredentialFilter = "all";
   let searchTerm = "";
 
-    function renderProjectArt(project) {
+    const showcaseGroups = {
+    "project-autopsy": "developer-tools",
+    labtrace: "research",
+    "family-archive": "private-apps",
+    "aktu-portal": "academic"
+  };
+  function matchesFeaturedProject(project) {
+    const groupMatch = activeShowcaseFilter === "all" || showcaseGroups[project.id] === activeShowcaseFilter;
+    const haystack = [project.title, project.kind, project.summary, project.stack.join(" ")].join(" ").toLowerCase();
+    return groupMatch && haystack.includes(searchTerm);
+  }
+
+  function renderProjectArt(project) {
     const art = {
       "project-autopsy": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>PROJECT AUTOPSY / WORKSPACE</span><b>INTERFACE STUDY</b></div><div class="art-app-layout"><aside class="art-app-rail"><span>WORKSPACE</span><strong>Overview</strong><span>Repository</span><span>Architecture</span><span>Dependencies</span><span>History</span></aside><div class="art-app-main"><div class="art-app-heading"><div><small>REPOSITORY ANALYSIS</small><strong>System overview</strong></div><span class="art-small-pill">LOCAL VIEW</span></div><div class="art-map"><div class="art-map-node art-node-main">Application</div><div class="art-map-branches"><span></span><span></span><span></span></div><div class="art-map-nodes"><div class="art-map-node">API layer</div><div class="art-map-node">Data layer</div><div class="art-map-node">Services</div></div></div><div class="art-code-lines"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>',
       "labtrace": '<div class="art-browser"><div class="art-browser-bar"><span class="art-dots"><i></i><i></i><i></i></span><span>LABTRACE / RESEARCH DESK</span><b>INTERFACE STUDY</b></div><div class="art-research-layout"><aside><small>LIBRARY</small><span>Research inbox</span><span>Saved papers</span><span>Experiments</span><span>Lab notes</span></aside><div class="art-paper"><small>RESEARCH NOTE / SOURCE VIEW</small><h4>Understanding the evidence</h4><p>Paper summary and linked findings</p><div class="art-paper-rule"></div><i></i><i></i><i></i><div class="art-citation"><span>01</span><div><b>Source reference</b><small>Page-level citation · version tracked</small></div></div><div class="art-citation"><span>02</span><div><b>Supporting passage</b><small>Evidence linked to the answer</small></div></div></div><div class="art-source-panel"><small>SOURCES</small><b>Linked records</b><span></span><span></span><span></span></div></div></div>',
@@ -41,7 +54,7 @@
     if (!featuredRoot) return;
     const matches = data.featured
       .map((id) => projectMap.get(id))
-      .filter((project) => project && matchesProject(project));
+      .filter((project) => project && matchesFeaturedProject(project));
     featuredRoot.hidden = matches.length === 0;
     featuredRoot.innerHTML = matches.map((project, index) => {
       const number = String(index + 1).padStart(2, "0");
@@ -80,8 +93,8 @@ function matchesProject(project) {
     const totalMatches = featuredMatches.length + archiveItems.length;
 
     $("#project-count").textContent = isDefaultArchive
-      ? String(archiveItems.length).padStart(2, "0") + " MORE PROJECTS · " + String(featuredMatches.length).padStart(2, "0") + " FEATURED ABOVE"
-      : String(totalMatches).padStart(2, "0") + " MATCHING PROJECTS";
+      ? String(archiveItems.length).padStart(2, "0") + " more projects · " + String(featuredMatches.length).padStart(2, "0") + " featured above · Tracked and updated across 2026"
+      : String(totalMatches).padStart(2, "0") + " matching projects · " + String(featuredMatches.length).padStart(2, "0") + " featured above";
 
     if (!archiveItems.length) {
       projectRoot.innerHTML = totalMatches
@@ -108,6 +121,19 @@ function matchesProject(project) {
     }).join("");
     observeReveals(projectRoot);
   }
+
+  const workFilters = $("#work-filters");
+  workFilters?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-work-filter]");
+    if (!button) return;
+    activeShowcaseFilter = button.dataset.workFilter;
+    $(".work-filter", workFilters).forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderFeatured();
+  });
 
   filters?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
