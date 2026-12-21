@@ -127,7 +127,7 @@ function matchesProject(project) {
     const button = event.target.closest("[data-work-filter]");
     if (!button) return;
     activeShowcaseFilter = button.dataset.workFilter;
-    $(".work-filter", workFilters).forEach((item) => {
+    $$(".work-filter", workFilters).forEach((item) => {
       const selected = item === button;
       item.classList.toggle("is-active", selected);
       item.setAttribute("aria-pressed", String(selected));
