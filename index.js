@@ -41,7 +41,7 @@
       const project = projectMap.get(id);
       if (!project) return "";
       const number = String(index + 1).padStart(2, "0");
-      const featureClass = index === 0 ? "showcase-project showcase-project--lead" : "showcase-project showcase-project--tile";
+      const featureClass = "showcase-project " + (index === 0 ? "showcase-project--lead " : "showcase-project--tile ") + "showcase-project--" + escapeHTML(project.id);
       return '<article class="' + featureClass + '" data-reveal>' + renderProjectArt(project) +
         '<div class="showcase-info"><div class="showcase-meta mono"><span>SELECTED PROJECT / ' + number + '</span><span>' + escapeHTML(project.year) + '</span></div>' +
         '<h3>' + escapeHTML(project.title) + '</h3><p class="showcase-kind">' + escapeHTML(project.kind) + '</p>' +
@@ -62,10 +62,13 @@ function matchesProject(project) {
 
   function renderProjects() {
     if (!projectRoot) return;
-    const items = data.projects.filter((project) => !data.featured.includes(project.id) && matchesProject(project));
-    const total = activeFilter === "all" && !searchTerm ? items.length + data.featured.length : items.length;
-    const countLabel = activeFilter === "all" && !searchTerm ? "PROJECTS IN ARCHIVE" : "MATCHING ENTRIES";
-    $("#project-count").textContent = String(total).padStart(2, "0") + " " + countLabel;
+    const browsingDefaultArchive = activeFilter === "all" && !searchTerm;
+    const featuredIds = new Set(data.featured);
+    const source = browsingDefaultArchive ? data.projects.filter((project) => !featuredIds.has(project.id)) : data.projects;
+    const items = source.filter(matchesProject);
+    $("#project-count").textContent = browsingDefaultArchive
+      ? String(items.length).padStart(2, "0") + " MORE PROJECTS · " + String(data.featured.length).padStart(2, "0") + " FEATURED ABOVE"
+      : String(items.length).padStart(2, "0") + " MATCHING PROJECTS";
     if (!items.length) {
       projectRoot.innerHTML = '<p class="empty-state">No entries match this search. Try another term or filter.</p>';
       return;
