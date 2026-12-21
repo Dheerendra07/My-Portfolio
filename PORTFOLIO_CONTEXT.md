@@ -15,7 +15,8 @@ Read this file before making any portfolio change. The portfolio is a living pro
 - `Portfolio` is the older one-file portfolio. Preserve it as a legacy/archive repo; do not edit it during this rebuild.
 - Keep the existing `assets/Dheerendra_s_resume.pdf` untouched unless a new resume is explicitly supplied.
 - A previous `CNAME` value (`dheerendrasingh.com`) was deleted in September 2026. Do not restore or use it: the domain was not confirmed as the developer portfolio domain.
-- No portfolio service was found in the connected primary Render workspace. The actual live hosting target for this portfolio remains unconfirmed. Do not claim it is deployed until the correct host/repository mapping is identified.
+- GitHub repository metadata confirms GitHub Pages is enabled and the configured homepage is https://dheerendra07.github.io/My-Portfolio/ . The rebuilt page title/content shell and all three front-end assets were fetched successfully from this public URL after the rebuild commit.
+- No portfolio service was found in the connected primary Render workspace; GitHub Pages is the portfolio host. The older `Portfolio` repository also reports Pages enabled but has no homepage value, so it remains archived and unchanged.
 
 ## Design and experience decisions
 
@@ -76,9 +77,15 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 5. Preserve privacy labels for private source repositories; do not expose private source code as publicly accessible.
 6. Keep the full archive complete as new work arrives; use curated selections only for the home section.
 
+## Latest implementation checkpoint (2026-12-21)
+
+- Rebuild commit: `3aa64183f194f23e87c4886dd0e0d601ecf1c116` on `main`.
+- Public GitHub Pages URL confirmed: https://dheerendra07.github.io/My-Portfolio/ . Page metadata/title and the `index.js`, `portfolio-data.js`, and `style.css` assets were fetched from the hosted URL after the commit.
+- JavaScript syntax checks passed for `index.js` and `portfolio-data.js`. A browser-level visual review is still recommended on mobile and desktop; this session did not verify every interaction in a full browser.
+
 ## Immediate follow-up checklist
 
-- [ ] Confirm the real portfolio hosting provider and deployed URL (no matching portfolio service was found in Render; old CNAME is unsafe to reuse).
+- [x] Confirm portfolio host and deployed URL (GitHub Pages; old CNAME remains unsafe to reuse).
 - [ ] Verify individual certificate/credential URLs and Microsoft badge titles.
 - [ ] Add original learning sources (courses, documentation, videos) month by month where the user can confirm them.
 - [ ] Recheck Family Archive runtime and LABTRACE Moss validation before changing their status labels.
