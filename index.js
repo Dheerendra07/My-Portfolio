@@ -108,6 +108,33 @@
     button.closest(".project-entry").classList.toggle("is-expanded", !expanded);
   });
 
+  function renderLearningTracks() {
+    const root = $("#learning-tracks");
+    if (!root || !Array.isArray(data.learningTracks)) return;
+    root.innerHTML = data.learningTracks.map((track, index) => {
+      const references = (track.references || []).map((item) =>
+        linkMarkup(item.url, item.label, "study-reference")
+      ).join("");
+      const secondaryLinks = [
+        linkMarkup(track.notion, "Open Notion notes", "study-notion-link"),
+        linkMarkup(track.folder, "Open learning folder", "study-notion-link"),
+        linkMarkup(track.capstone, "Open capstone", "study-notion-link")
+      ].filter(Boolean).join("");
+      return '<article class="study-track" data-reveal>' +
+        '<div class="study-track-top"><span class="mono study-track-number">' + String(index + 1).padStart(2, "0") + ' / 0' + data.learningTracks.length + '</span>' +
+          '<span class="mono study-track-count">' + escapeHTML(track.count) + '</span></div>' +
+        '<p class="study-track-meta mono">' + escapeHTML(track.updated) + '</p>' +
+        '<h4>' + escapeHTML(track.title) + '</h4>' +
+        '<p class="study-track-subtitle">' + escapeHTML(track.subtitle) + '</p>' +
+        '<p class="study-track-summary">' + escapeHTML(track.summary) + '</p>' +
+        '<p class="study-track-status"><span class="status-dot"></span>' + escapeHTML(track.status) + '</p>' +
+        '<p class="study-track-evidence">' + escapeHTML(track.evidence) + '</p>' +
+        (secondaryLinks ? '<div class="study-track-links">' + secondaryLinks + '</div>' : '') +
+        '<div class="study-reference-list"><span class="mono">REFERENCE LIBRARY</span>' + references + '</div>' +
+      '</article>';
+    }).join("");
+  }
+
   function renderTimeline() {
     const root = $("#learning-timeline");
     if (!root) return;
@@ -198,6 +225,7 @@
   renderFeatured();
   renderProjects();
   renderTimeline();
+  renderLearningTracks();
   renderCredentials();
   renderSkills();
   observeReveals();

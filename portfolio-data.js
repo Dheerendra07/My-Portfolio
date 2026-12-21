@@ -158,10 +158,16 @@ window.PORTFOLIO_DATA = {
     },
     {
       month: "June", year: "2026", state: "repo",
-      summary: "Created the first portfolio repository and began consolidating a public developer presence.",
-      used: "Personal portfolio / professional profile",
-      source: "GitHub commit: Dheerendra07/Portfolio · 25 Jun 2026 · original lesson source not recorded.",
-      links: [{ label: "Portfolio repository", url: "https://github.com/Dheerendra07/Portfolio" }]
+      summary: "A dated Notion learning log from 29 June records JavaScript localStorage, CSS @keyframes, :root, opacity and transform, plus SweetAlert2 toast notifications with a native-alert fallback. The first public portfolio repository was also created in June.",
+      used: "Browser storage, CSS animation states and JavaScript notification patterns in frontend practice",
+      source: "Notion learning log dated 29 Jun 2026, with linked CSS and JS notes. SweetAlert2 official documentation is recorded; the original source for the CSS and localStorage lessons is not recorded. First Portfolio repo commit: 25 Jun 2026.",
+      links: [
+        { label: "Dated learning log", url: "https://app.notion.com/p/38e4ae7bf75d80999e75d83a3ce41b90" },
+        { label: "CSS animation notes", url: "https://app.notion.com/p/38e4ae7bf75d8006963edfa73366938b" },
+        { label: "JavaScript / SweetAlert2 notes", url: "https://app.notion.com/p/38e4ae7bf75d8016a649f14726075174" },
+        { label: "SweetAlert2 official docs", url: "https://sweetalert2.github.io/" },
+        { label: "First portfolio repository", url: "https://github.com/Dheerendra07/Portfolio" }
+      ]
     },
     {
       month: "July", year: "2026", state: "repo",
@@ -212,12 +218,59 @@ window.PORTFOLIO_DATA = {
     },
     {
       month: "December", year: "2026", state: "repo",
-      summary: "Active engineering across Project Autopsy, Family Archive, LABTRACE and the AKTU Syllabus Portal: repository analysis and AI agent workflows, private family albums and access boundaries, evidence-aware research retrieval, and academic search/navigation.",
-      used: "Developer tooling, family archive, research intelligence and education platform",
-      source: "GitHub commit history and project READMEs for Project-Autopsy, family-archive-foundation, LABTRACE and AKTU-Syllabus-Portal · December 2026. Exact first-learning dates and external course sources are not recorded.",
+      summary: "Active engineering across Project Autopsy, Family Archive, LABTRACE and the AKTU Syllabus Portal. Notion also contains a documented 24-module enterprise engineering curriculum and a separate 26-topic AWS infrastructure field guide, connecting architecture, networking, cloud, backend/data, security, DevOps, observability, recovery and FinOps.",
+      used: "Project engineering alongside structured system-design and AWS infrastructure study references",
+      source: "GitHub project histories · December 2026. Notion Engineering Academy last edited 9 Dec 2026; AWS Field Guide last edited 6 Dec 2026. The Academy tracker records 24 deep-dive chapters expanded; the AWS guide stages remain unchecked. The capstone explicitly says real deployment, load/security/failover/restore tests and measured 10M-scale capacity were not performed.",
       links: [
+        { label: "Engineering Academy · Notion", url: "https://app.notion.com/p/42e4ae7bf75d81509963eb0c6306f790" },
+        { label: "AWS 26-topic Field Guide", url: "https://app.notion.com/p/42e4ae7bf75d8139baf0d42ff43974b6" },
+        { label: "Enterprise Capstone", url: "https://app.notion.com/p/42e4ae7bf75d81488336e5f8bc94ba0c" },
         { label: "LABTRACE", url: "https://github.com/Dheerendra07/LABTRACE" },
         { label: "AKTU Portal", url: "https://github.com/Dheerendra07/AKTU-Syllabus-Portal" }
+      ]
+    }
+  ],
+
+  learningTracks: [
+    {
+      id: "engineering-academy",
+      title: "Tech Company Engineering Academy",
+      subtitle: "Zero to 10 Million Users",
+      updated: "Notion · 09 Dec 2026",
+      count: "24 MODULES",
+      status: "24 deep-dive chapters documented",
+      summary: "A long-form Hinglish study vault for understanding how a technology company is designed, built, secured, operated and scaled. The curriculum spans servers, networks, Nginx, load balancing, Linux, cloud, Docker, Kubernetes, backend architecture, databases, caching, identity, application and AI-agent security, DevOps, testing, observability, disaster recovery, distributed systems, company operations and FinOps.",
+      evidence: "The module tracker marks the 24 chapter expansions complete. That records documentation work, not a claim that every topic has been mastered or deployed. Its capstone explicitly leaves real infrastructure deployment, load/security/failover/restore testing and measured 10M-scale capacity unproven.",
+      notion: "https://app.notion.com/p/42e4ae7bf75d81509963eb0c6306f790",
+      capstone: "https://app.notion.com/p/42e4ae7bf75d81488336e5f8bc94ba0c",
+      references: [
+        { label: "AWS Well-Architected", url: "https://docs.aws.amazon.com/wellarchitected/" },
+        { label: "AWS IAM Best Practices", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" },
+        { label: "OWASP ASVS", url: "https://owasp.org/projects/asvs" },
+        { label: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework" },
+        { label: "OpenTelemetry", url: "https://opentelemetry.io/docs/" },
+        { label: "FinOps Framework", url: "https://www.finops.org/framework/" }
+      ]
+    },
+    {
+      id: "aws-field-guide",
+      title: "AWS Engineer Field Guide",
+      subtitle: "26 Connected Infrastructure Topics",
+      updated: "Notion · 06 Dec 2026",
+      count: "26 TOPICS",
+      status: "Reference guide drafted · learning stages not marked complete",
+      summary: "Connects the infrastructure journey end to end: Route 53, S3, WAF and network firewalls, VPC routing, Regions and Availability Zones, hybrid data-centre connectivity, EKS Anywhere, ALB, database and DR networks, RDS, Direct Connect, CloudWatch, CloudTrail, Grafana, Jaeger, Kiali, Splunk, SIEM, IAM, SOC and disaster recovery.",
+      evidence: "The source page contains five learning stages, all still unchecked. The guide explicitly distinguishes its study notes and conceptual diagrams from a production deployment blueprint.",
+      notion: "https://app.notion.com/p/42e4ae7bf75d8139baf0d42ff43974b6",
+      folder: "https://app.notion.com/p/42e4ae7bf75d81d68aecf3ecfddb614c",
+      references: [
+        { label: "Amazon Route 53", url: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html" },
+        { label: "Amazon VPC", url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" },
+        { label: "Amazon EKS", url: "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html" },
+        { label: "Amazon RDS", url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html" },
+        { label: "Amazon CloudWatch", url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html" },
+        { label: "Grafana", url: "https://grafana.com/docs/" },
+        { label: "Jaeger", url: "https://www.jaegertracing.io/docs/" }
       ]
     }
   ],

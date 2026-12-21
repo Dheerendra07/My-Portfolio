@@ -99,3 +99,20 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - `portfolio-data.js`: curated project, timeline, credential and skill records.
 - `index.js`: rendering, filtering, disclosure interactions, menu and reveal behaviour.
 - `assets/Dheerendra_s_resume.pdf`: existing résumé file.
+
+
+## Notion evidence added (read-only workspace audit, 2026-12-21)
+
+- `Today - Learning` page records a dated 29 Jun 2026 activity: JavaScript localStorage, CSS `@keyframes`, `:root`, opacity/transform, and SweetAlert2. The linked JavaScript notes include a toast-notification implementation with a native `alert()` fallback and the official SweetAlert2 documentation URL. CSS and localStorage original lesson sources are not recorded.
+- `Tech Company Engineering Academy — Zero to 10 Million Users` was last edited 9 Dec 2026. It documents a 24-module Hinglish enterprise-engineering curriculum from servers/networking through backend/data/security/DevOps/observability/DR/distributed systems/FinOps and capstone. Its checkbox tracker records that all 24 deep-dive chapters were expanded; this is documentation progress, not proof of topic mastery.
+- `AWS Engineer Field Guide — 26 Connected Infrastructure Topics` was last edited 6 Dec 2026. It connects AWS/hybrid infrastructure topics and includes official docs for Route 53, S3, WAF, VPC, EKS, ALB, Direct Connect, RDS, CloudWatch, CloudTrail and IAM, plus Grafana, Jaeger, Kiali and Splunk references. Its five learning stages remain unchecked.
+- The Academy capstone explicitly marks actual app/infrastructure deployment, load/security/failover/restore tests and a measured 10M-scale capacity claim as not performed. Portfolio wording must preserve that distinction.
+- Relevant Notion pages:
+  - Today - Learning: https://app.notion.com/p/38e4ae7bf75d80999e75d83a3ce41b90
+  - CSS notes: https://app.notion.com/p/38e4ae7bf75d8006963edfa73366938b
+  - JavaScript/SweetAlert2 notes: https://app.notion.com/p/38e4ae7bf75d8016a649f14726075174
+  - Engineering Academy: https://app.notion.com/p/42e4ae7bf75d81509963eb0c6306f790
+  - AWS Field Guide: https://app.notion.com/p/42e4ae7bf75d8139baf0d42ff43974b6
+  - AWS Learning Folder: https://app.notion.com/p/42e4ae7bf75d81d68aecf3ecfddb614c
+  - Enterprise Capstone: https://app.notion.com/p/42e4ae7bf75d81488336e5f8bc94ba0c
+- No Notion content was changed during this audit. Unrelated personal/admin notes were excluded.
