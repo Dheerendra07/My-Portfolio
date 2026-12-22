@@ -28,13 +28,13 @@
   let searchTerm = "";
 
     const showcaseGroups = {
-    "project-autopsy": "developer-tools",
-    labtrace: "research",
-    "family-archive": "private-apps",
-    "aktu-portal": "academic"
+    "project-autopsy": ["development"],
+    labtrace: ["research", "ai"],
+    "family-archive": ["web"],
+    "aktu-portal": ["web"]
   };
   function matchesFeaturedProject(project) {
-    const groupMatch = activeShowcaseFilter === "all" || showcaseGroups[project.id] === activeShowcaseFilter;
+    const groupMatch = activeShowcaseFilter === "all" || (showcaseGroups[project.id] || []).includes(activeShowcaseFilter);
     const haystack = [project.title, project.kind, project.summary, project.stack.join(" ")].join(" ").toLowerCase();
     return groupMatch && haystack.includes(searchTerm);
   }
@@ -52,27 +52,41 @@
 
   function renderFeatured() {
     if (!featuredRoot) return;
+    const icon = {
+      "project-autopsy": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m23 14-17 18 17 18 7-7-11-11 11-11-7-7ZM41 14l-7 7 11 11-11 11 7 7 17-18-17-18Z"/><path d="M37 9h9v46h-9z" opacity=".0"/></svg>',
+      labtrace: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="34" width="10" height="21" rx="4"/><rect x="27" y="22" width="10" height="33" rx="4"/><rect x="45" y="10" width="10" height="45" rx="4"/></svg>',
+      "family-archive": '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="38" rx="8"/><circle cx="22" cy="27" r="5"/><path d="m13 45 13-12 9 8 7-7 10 11H13Z"/></svg>',
+      "aktu-portal": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m4 24 28-13 28 13-28 13L4 24Z"/><path d="M15 30v13c9 9 25 9 34 0V30L32 39 15 30Z"/><path d="M58 26v17" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+    };
+    const labels = {
+      "project-autopsy": "Featured",
+      labtrace: "Research",
+      "family-archive": "Private app",
+      "aktu-portal": "Web"
+    };
+    const statusLabels = {
+      deployed: "Deployed",
+      preview: "Research preview",
+      attention: "Runtime check",
+      building: "In development",
+      legacy: "Legacy",
+      prototype: "Prototype"
+    };
     const matches = data.featured
       .map((id) => projectMap.get(id))
       .filter((project) => project && matchesFeaturedProject(project));
     featuredRoot.hidden = matches.length === 0;
     featuredRoot.classList.toggle("is-filtered", activeShowcaseFilter !== "all" || Boolean(searchTerm));
-    featuredRoot.innerHTML = matches.map((project, index) => {
-      const number = String(index + 1).padStart(2, "0");
-      const marks = { "project-autopsy": "PA", labtrace: "LT", "family-archive": "FA", "aktu-portal": "AK" };
-      const cardClass = "showcase-project " +
-        (index === 0 ? "showcase-project--lead " : "showcase-project--tile ") +
-        "showcase-project--item-" + index + " showcase-project--" + escapeHTML(project.id);
+    featuredRoot.innerHTML = matches.map((project) => {
+      const cardClass = "showcase-project showcase-project--" + escapeHTML(project.id);
+      const status = statusLabels[project.statusKind] || project.status;
       return '<article class="' + cardClass + '" data-reveal>' +
-        '<div class="showcase-card-top"><span class="showcase-mark" aria-hidden="true">' + (marks[project.id] || "DS") + '</span>' +
-          '<div class="showcase-card-meta"><span class="mono">SELECTED PROJECT / ' + number + '</span><span class="showcase-year">' + escapeHTML(project.year) + '</span></div></div>' +
-        '<h3>' + escapeHTML(project.title) + '</h3>' +
-        '<div class="showcase-badges"><span class="showcase-kind">' + escapeHTML(project.kind) + '</span><span class="status-pill status-' + escapeHTML(project.statusKind) + '"><i></i>' + escapeHTML(project.status) + '</span></div>' +
-        '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p>' +
-        '<div class="showcase-role"><span class="mono">CONTRIBUTION</span><span>' + escapeHTML(project.role) + '</span></div>' +
-        '<div class="feature-stack">' + project.stack.slice(0, 5).map((item) => '<span>' + escapeHTML(item) + '</span>').join("") + '</div>' +
-        '<div class="showcase-actions">' + linkMarkup(project.demo, "Open project", "feature-link") +
-          (project.repo ? linkMarkup(project.repo, "Source repository", "feature-link") : '<span class="source-private mono">SOURCE PRIVATE</span>') +
+        '<div class="showcase-card-top"><span class="project-feature-label"><i></i>' + labels[project.id] + '</span>' +
+        '<span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(status) + '</span></div>' +
+        '<div class="showcase-card-copy"><h3>' + escapeHTML(project.title) + '</h3>' +
+        '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p></div>' +
+        '<div class="showcase-card-bottom"><span class="showcase-icon">' + (icon[project.id] || "") + '</span>' +
+        linkMarkup(project.demo, '<span class="arrow-glyph" aria-hidden="true">↗</span>', "showcase-open") +
         '</div></article>';
     }).join("");
     observeReveals(featuredRoot);
