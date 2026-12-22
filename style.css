@@ -1216,3 +1216,38 @@ button { -webkit-tap-highlight-color:transparent; }
   .site-header,.button,.text-link,.showcase-project,.credential-card { transition:none !important; }
   [data-reveal] { opacity:1; transform:none; }
 }
+
+/* Final desktop type scale — maintain the screenshot's hierarchy at 100% zoom */
+@media (min-width:761px) {
+  .primary-nav a { font-size:10px; }
+  .hero .eyebrow.hero-tag { font-size:9px; }
+  .hero-role { font-size:16px; }
+  .hero-intro { font-size:13px; }
+  .profile-identity h2 { font-size:19px; }
+  .profile-identity p { font-size:11px; }
+  .education-pill { font-size:9px; }
+  .hero-stat strong { font-size:26px; }
+  .hero-stat span { font-size:9px; }
+  .section-heading .eyebrow { font-size:9px; }
+  .showcase-project h3 { font-size:16px; }
+  .showcase-summary { font-size:10px; line-height:1.5; }
+  .project-feature-label,.status-pill { font-size:8px; }
+  .archive-heading h3 { font-size:22px; }
+  .archive-summary { font-size:10px; }
+  .search-field input,.status-filter { font-size:10px; }
+  .filter-button { font-size:9px; }
+  .project-entry { min-height:74px; }
+  .entry-title-wrap h4 { font-size:12px; }
+  .entry-summary { font-size:9px; }
+  .entry-category { font-size:9px; }
+  .entry-status { font-size:8px; }
+  .entry-link,.entry-expand { font-size:9px; }
+  .credential-provider-row h3 { font-size:10px; }
+  .credential-provider-row p { font-size:8px; }
+  .credential-proof { font-size:8px; }
+  .credential-index,.credential-link { font-size:8px; }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .showcase-project h3 { font-size:14px; }
+  .showcase-summary { font-size:9px; }
+}
