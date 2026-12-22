@@ -86,7 +86,7 @@
         '<div class="showcase-card-copy"><h3>' + escapeHTML(project.title) + '</h3>' +
         '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p></div>' +
         '<div class="showcase-card-bottom"><span class="showcase-icon">' + (icon[project.id] || "") + '</span>' +
-        linkMarkup(project.demo, '<span class="arrow-glyph" aria-hidden="true">↗</span>', "showcase-open") +
+        (project.demo ? '<a class="showcase-open" href="' + escapeHTML(project.demo) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + escapeHTML(project.title) + '">↗</a>' : '<span class="showcase-open showcase-open-disabled" aria-hidden="true">—</span>') +
         '</div></article>';
     }).join("");
     observeReveals(featuredRoot);
