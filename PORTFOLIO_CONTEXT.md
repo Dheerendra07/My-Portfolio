@@ -172,3 +172,29 @@ Deployment facts were read from the user's connected Render workspace on 2026-12
 - Credentials: left Microsoft Learn summary and learning-area grid; right seven credential cards (first four in 2 columns, last three in 3 columns), with All Credentials / Certifications / Badges / Simulations filters. Credential links open the public profile and are labelled Profile because per-award URLs are not recorded.
 - Desktop breakpoint target begins at 1121px; user asked to defer mobile-specific visual work. Existing smaller-screen fallback remains but was not the target of this pass.
 - Desktop QA is static: JS/data execution simulation, all filter handlers, data counts, HTML section/ID/anchor integrity and CSS delimiter balance passed. Actual browser screenshot QA is still unverified.
+
+## iOS visual fidelity repair pass (branch: desktop-ios-visual-system)
+
+- User feedback: previous deployed version had the broad layout, but did not feel sufficiently like the supplied iOS portfolio references.
+- Root cause found: the stylesheet had grown to 108 KB through several appended override layers. A single consolidated desktop visual system replaced those layers; current CSS is approximately 67 KB.
+- Desktop surfaces now use a soft graph-paper canvas, translucent floating navigation, blur/saturation, high-radius white panels, restrained shadows, pill segmented controls, and subtle brand/status tints.
+- Hero is sized to the reference's two-panel 60/40 composition, approximately 570px high at 1536×864.
+- Selected work now uses the reference's visibly asymmetric 2:1 / 1:2 composition (8/4 then 4/8 grid spans), rather than the earlier 7/5 interpretation.
+- Archive toolbar reordered to search on the left, category segmented control in the centre, and status dropdown on the right. Project rows remain horizontal.
+- Credentials maintain the left Microsoft panel and right-side 2 / 2 / 3 certificate grid. Microsoft topic tiles and proof-card surfaces share the same glass/card language.
+- Header social links use simple inline SVG glyphs rather than text placeholders.
+- Functional JS simulation continues to render 4 featured projects, 6 archive rows, 7 credential cards, 2 study tracks, 4 grouped timeline blocks and 3 skill groups. Selected-work, index category/status, and credential filters were simulated.
+- Browser screenshot comparison remains unverified because the connected TinyFish browser wallet has a negative balance. The user must not be told the page is pixel-perfect until desktop screenshots have actually been compared.
+
+## Final approved visual + responsive implementation (branch: ios-portfolio-desktop-mobile)
+
+- Rebuilt the top fold to match the generated visual: floating glass navigation; quiet graph-paper background; left-aligned Dheerendra Singh intro and right-side profile panel with education, software-developer title and 4 statistics.
+- Removed the extra approach strip so the page flows directly from the hero into featured projects like the approved visual.
+- Featured projects display in this fixed order: Project Autopsy, Family Archive, LABTRACE, AKTU Syllabus Portal. Four equal desktop cards use large SVG project glyphs, status chips, short truthful descriptions and one circular launch action. Full descriptions, contribution, stack, notes and actual links remain in the searchable archive details.
+- Featured categories: All / Development / Research / AI / Web. Project Autopsy belongs to Development and AI; LABTRACE to Research and AI; Family Archive and AKTU Portal to Web.
+- Full project index remains searchable and sorted separately with category and status controls. Helper copy clarifies search covers all ten, while index category/status filters refine the six non-featured records.
+- Credentials preserve the Microsoft Learn 23-badge summary on the left and the seven recorded credentials to the right. Desktop layout uses three cards on the first row and four cards on the second. Credential category tabs work. Profile-only credential URLs are labelled “Profile”, not as individual award verification links.
+- Footer, learning timeline, structured study tracks, About and Contact remain present. Dark editorial footer retained.
+- Responsive implementation: floating header with dropdown nav at <=760px; hero stacks on mobile with a 2x2 stats panel; featured cards use 2 columns on smaller tablets then 1 column on narrow phones; project index rows stack; credentials move under Microsoft summary and change to 2 columns / single column; study/timeline and footer grids stack at mobile breakpoints.
+- Functional simulation results: 4 featured cards in specified order, 6 remaining project rows, 7 credential cards, 2 learning tracks, 4 timeline groups and 3 skill groups. AI and other selected-work filters simulated; credential filter counts checked; mobile menu open state checked.
+- HTML nesting and anchors checked; CSS braces/parentheses/brackets balance. Static responsive breakpoints checked at <=1100, <=760 and <=430px. Browser-level pixel comparison was not performed; no claim of exact pixel equivalence.
