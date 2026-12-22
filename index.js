@@ -73,10 +73,10 @@
       prototype: "Prototype"
     };
     const cardDescriptions = {
-      "project-autopsy": "An evidence-backed workspace for exploring code, architecture and engineering changes.",
-      "family-archive": "A private space for family memories, albums and everyday stories.",
-      labtrace: "A traceable research workspace for papers, experiments and evidence-backed AI answers.",
-      "aktu-portal": "A student-first portal for syllabus, course material and previous-year resources."
+      "project-autopsy": "Explore a repository through its architecture, dependencies, code changes and runtime signals—brought together as a clear, evidence-backed engineering history.",
+      "family-archive": "A private family space to organise albums, preserve stories and share everyday memories, with clear access boundaries for every family member.",
+      labtrace: "Research papers, datasets, experiments and lab notes in one traceable workspace, with source evidence and uncertainty visible alongside AI-assisted answers.",
+      "aktu-portal": "Find syllabus, subject material and previous-year resources through a student-first academic index built for quick search and clear navigation."
     };
     const displayOrder = ["project-autopsy", "family-archive", "labtrace", "aktu-portal"];
     const matches = displayOrder
