@@ -72,6 +72,12 @@
       legacy: "Legacy",
       prototype: "Prototype"
     };
+    const cardDescriptions = {
+      "project-autopsy": "An evidence-backed workspace for exploring code, architecture and engineering changes.",
+      "family-archive": "A private space for family memories, albums and everyday stories.",
+      labtrace: "A traceable research workspace for papers, experiments and evidence-backed AI answers.",
+      "aktu-portal": "A student-first portal for syllabus, course material and previous-year resources."
+    };
     const displayOrder = ["project-autopsy", "family-archive", "labtrace", "aktu-portal"];
     const matches = displayOrder
       .map((id) => projectMap.get(id))
@@ -85,7 +91,7 @@
         '<div class="showcase-card-top"><span class="project-feature-label"><i></i>' + labels[project.id] + '</span>' +
         '<span class="status-pill status-' + escapeHTML(project.statusKind) + '">' + escapeHTML(status) + '</span></div>' +
         '<div class="showcase-card-copy"><h3>' + escapeHTML(project.title) + '</h3>' +
-        '<p class="showcase-summary">' + escapeHTML(project.summary) + '</p></div>' +
+        '<p class="showcase-summary">' + escapeHTML(cardDescriptions[project.id] || project.summary) + '</p></div>' +
         '<div class="showcase-card-bottom"><span class="showcase-icon">' + (icon[project.id] || "") + '</span>' +
         (project.demo ? '<a class="showcase-open" href="' + escapeHTML(project.demo) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + escapeHTML(project.title) + '">↗</a>' : '<span class="showcase-open showcase-open-disabled" aria-hidden="true">—</span>') +
         '</div></article>';
