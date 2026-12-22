@@ -28,7 +28,7 @@
   let searchTerm = "";
 
     const showcaseGroups = {
-    "project-autopsy": ["development"],
+    "project-autopsy": ["development", "ai"],
     labtrace: ["research", "ai"],
     "family-archive": ["web"],
     "aktu-portal": ["web"]
@@ -72,7 +72,8 @@
       legacy: "Legacy",
       prototype: "Prototype"
     };
-    const matches = data.featured
+    const displayOrder = ["project-autopsy", "family-archive", "labtrace", "aktu-portal"];
+    const matches = displayOrder
       .map((id) => projectMap.get(id))
       .filter((project) => project && matchesFeaturedProject(project));
     featuredRoot.hidden = matches.length === 0;
